@@ -14,8 +14,8 @@ PARTS = [
     "event_adapter/train_adapter.py", "event_adapter/make_figures.py", "event_adapter/summarize_runs.py",
     "event_adapter/prepare_data.py", "event_adapter/check_test_package.py", "event_adapter/colab_final_test.ipynb",
     "event_adapter/colab_multicity.ipynb", "event_adapter/README.md", "event_adapter/requirements.txt",
-    "src", "01_citibike_preprocessing.ipynb", "02_sports_events.ipynb", "03_nyc_events.ipynb",
-    "04_chicago_events.ipynb", "05_toronto_events.ipynb", "colab_train_baseline.ipynb", "requirements.txt",
+    "src", "baseline_handoff", "01_citibike_preprocessing.ipynb", "02_sports_events.ipynb", "03_nyc_events.ipynb",
+    "04_chicago_events.ipynb", "05_toronto_events.ipynb", "README.md", "requirements.txt",
 ]
 
 
