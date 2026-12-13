@@ -1,0 +1,6 @@
+# The report notebook (CPU only, no training). Tested with Python 3.11, torch 2.1, numpy 1.26, pandas 2.1.
+numpy>=1.24
+pandas>=2.0
+torch>=2.0
+matplotlib>=3.7
+jupyter

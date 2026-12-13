@@ -1,0 +1,23 @@
+venue,kind,district,lat,lng,stations_2023,stations_2024,decision
+Scotiabank Arena,arena,South Core,43.6435,-79.3791,29,41,Keep
+Rogers Centre,stadium,Entertainment District,43.6414,-79.3894,25,31,Keep
+BMO Field,stadium,Exhibition Place,43.6332,-79.4186,8,10,Keep
+Coca-Cola Coliseum,arena,Exhibition Place,43.6363,-79.4152,14,21,Keep
+Enercare Centre,convention centre,Exhibition Place,43.6338,-79.4141,9,14,Keep
+Exhibition Place,fair grounds,Exhibition Place,43.6334,-79.4179,9,12,Keep
+Metro Toronto Convention Centre,convention centre,Entertainment District,43.643,-79.387,32,44,Keep
+Budweiser Stage,amphitheatre,Ontario Place,43.6293,-79.4153,3,3,Keep
+Massey Hall,concert hall,Downtown Yonge,43.6542,-79.3787,30,41,Keep
+Roy Thomson Hall,concert hall,Entertainment District,43.6466,-79.3863,38,52,Keep
+Meridian Hall,theatre,St. Lawrence,43.6467,-79.376,34,47,Keep
+Princess of Wales Theatre,theatre,Entertainment District,43.647,-79.3893,37,51,Keep
+Ed Mirvish Theatre,theatre,Downtown Yonge,43.6556,-79.3803,32,40,Keep
+History,music venue,The Beaches,43.665,-79.3196,7,7,Keep
+Rebel,music venue,Port Lands,43.6407,-79.3546,1,1,Drop
+Nathan Phillips Square,public square,Downtown,43.6526,-79.3838,36,52,Keep
+Yonge-Dundas Square,public square,Downtown Yonge,43.6561,-79.3802,32,40,Keep
+Harbourfront Centre,waterfront,Harbourfront,43.6387,-79.3817,12,15,Keep
+Woodbine Park,festival grounds,The Beaches,43.6633,-79.315,6,7,Keep
+Fort York (Garrison Common),festival grounds,Fort York,43.6375,-79.4064,16,28,Keep
+Ashbridges Bay Park,park,The Beaches,43.6625,-79.3105,5,6,Keep
+Toronto streets,street routes,Toronto,,,,,Per route

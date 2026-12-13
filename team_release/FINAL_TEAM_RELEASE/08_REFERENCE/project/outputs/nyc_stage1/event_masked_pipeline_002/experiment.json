@@ -1,0 +1,35 @@
+{
+  "system_labels": {
+    "A": "Original unmasked",
+    "B": "Archived 25-cap masked",
+    "C": "Canonical longer-trained masked"
+  },
+  "target_split": "2024Q3 development only",
+  "first": "2024-07-01 00:00:00",
+  "last": "2024-09-30 23:00:00",
+  "hours": 2208,
+  "active_cells": 247,
+  "native_exposure": 1673,
+  "matched_event_cases": 56,
+  "matched_control_windows": 123,
+  "matched_cell_hours": [
+    1631,
+    3567
+  ],
+  "heldout_opened": false,
+  "input_hashes": {
+    "outputs/nyc_stage1/event_masked_pipeline_001/validation_predictions.npz": "a9f312c5b4ff912ee0aa200c0cbb651a5bc5744e74d3820e7c373a2877a4dfa7",
+    "outputs/nyc_stage1/event_masked_pipeline_002/reference_replay.json": "1321f60f30ec1c0344c9bea679fa999d4ebada5431f60e81958e0d1eaee3cd61",
+    "outputs/nyc_stage1/event_masked_pipeline_002/forward_folds.json": "838ff22141947d7a458406e97b95440dc9aa04154949917dcf7d54ab004dc7a7",
+    "outputs/nyc_stage1/event_masked_pipeline_002/stage2/dataset_provenance.json": "b6435cf4d36f425a03fa849764eeac9a6fdeb69620b256487abd31e4d0203c57",
+    "outputs/nyc_stage1/event_masked_pipeline_002/stage2/models.json": "fb90709980fcf56b50a0fd6051eb56be983a7e4780092ed03fd7827e86c48498",
+    "outputs/nyc_stage1/event_masked_pipeline_002/scripts/fit_and_compare.py": "7bd91af10b1ddd0bc27700cb97a979a4185aa06239b84bf0384ecbc73f6d9bae",
+    "outputs/nyc_stage1/event_masked_pipeline_002/mask/event_features_heuristic.parquet": "5b4c09f0fc1705762771779e6d4d715c80621c2f6ca642e1f159eadca9797c9c",
+    "outputs/nyc_stage2/event_capacity_ablation_001/metadata.json": "efb88b542462bfee3373bb6f4b956892b34b19cc95960ac77833dc2b4a7f7ee7"
+  },
+  "bootstrap": "Paired percentile 95%, 10,000 draws seed 1517; event-start weeks for matched rows; target weeks for pooled rows.",
+  "bias": "actual minus prediction",
+  "gate": "max(0, baseline + (raw structured - raw calendar) * exposure)",
+  "no_booster_for_gate": true,
+  "source": "Forward targets end June 2024 and are strictly beyond their checkpoint selection tails."
+}

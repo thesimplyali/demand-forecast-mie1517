@@ -1,0 +1,7 @@
+subset,reference,candidate,kind,delta_MAE,ci_low,ci_high,clusters,share_of_seed_pairs_better
+all,baseline,flag,single adapter,-8.20024695763221,-11.22985568639694,-5.454388289729756,46,1.0
+all,baseline,flag,seed-averaged forecast,-8.200242262620192,-11.229848749497357,-5.454376729329428,46,
+all,baseline,llm,single adapter,-10.2928976205679,-14.293461961522699,-5.950206500778723,46,1.0
+all,baseline,llm,seed-averaged forecast,-11.336801382211538,-15.23787291283701,-7.096824547400849,46,
+all,flag,llm,single adapter,-2.0926506629356894,-5.520281046529605,1.5287750756792147,46,0.85
+all,flag,llm,seed-averaged forecast,-3.1365591195913463,-6.503066336891868,0.3759226768344055,46,

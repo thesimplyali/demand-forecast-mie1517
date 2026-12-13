@@ -1,0 +1,37 @@
+file,content
+nyc/events.csv,569
+nyc/llm_panel_features.csv,569
+nyc/weather.csv,"to 2024-12-31 23:51:00, sha256 eb2a5c96fb6b3178"
+nyc/500m/baseline.pt,"nyc_500_masked, sha256 cd1dc35ffef2b05a"
+nyc/500m/flag.pt,"nyc_500_flag, sha256 c089fb52f5404ee8"
+nyc/500m/demand.npz,"17544 hours, grid (58, 32)"
+nyc/1km/baseline.pt,"nyc_1000_masked, sha256 726f4423aec09b9a"
+nyc/1km/flag.pt,"nyc_1000_flag, sha256 773c953d50acc81c"
+nyc/1km/demand.npz,"17544 hours, grid (29, 16)"
+nyc/2km/baseline.pt,"nyc_2000_masked, sha256 81961e7bc6b4dd75"
+nyc/2km/flag.pt,"nyc_2000_flag, sha256 1b6a2750317e4e0c"
+nyc/2km/demand.npz,"17544 hours, grid (15, 8)"
+chicago/events.csv,639
+chicago/llm_panel_features.csv,639
+chicago/weather.csv,"to 2024-12-31 23:53:00, sha256 cbf19f7ae31c4f81"
+chicago/500m/baseline.pt,"chicago_500_masked, sha256 13284365a845b7ae"
+chicago/500m/flag.pt,"chicago_500_flag, sha256 7a0bc697f8ca2839"
+chicago/500m/demand.npz,"17544 hours, grid (94, 54)"
+chicago/1km/baseline.pt,"chicago_1000_masked, sha256 a7a1bb0f897d9264"
+chicago/1km/flag.pt,"chicago_1000_flag, sha256 030bc96549c5e8e1"
+chicago/1km/demand.npz,"17544 hours, grid (47, 27)"
+chicago/2km/baseline.pt,"chicago_2000_masked, sha256 1ae47a183e783e25"
+chicago/2km/flag.pt,"chicago_2000_flag, sha256 e818cb463ea6627b"
+chicago/2km/demand.npz,"17544 hours, grid (24, 14)"
+toronto/events.csv,443
+toronto/llm_panel_features.csv,443
+toronto/weather.csv,"to 2024-12-31 23:50:00, sha256 640d448aa4f3c6d8"
+toronto/500m/baseline.pt,"toronto_500_masked, sha256 83e1d9dd629155d3"
+toronto/500m/flag.pt,"toronto_500_flag, sha256 e503f2d84b7ea87a"
+toronto/500m/demand.npz,"17544 hours, grid (47, 71)"
+toronto/1km/baseline.pt,"toronto_1000_masked, sha256 33321efffae57c02"
+toronto/1km/flag.pt,"toronto_1000_flag, sha256 458a9c6182fe856a"
+toronto/1km/demand.npz,"17544 hours, grid (24, 36)"
+toronto/2km/baseline.pt,"toronto_2000_masked, sha256 664235c0d175e8ba"
+toronto/2km/flag.pt,"toronto_2000_flag, sha256 5230fb3bb7b1deb9"
+toronto/2km/demand.npz,"17544 hours, grid (12, 18)"

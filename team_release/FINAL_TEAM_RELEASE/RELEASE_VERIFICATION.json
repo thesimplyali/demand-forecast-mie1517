@@ -1,0 +1,79 @@
+{
+  "status": "pass",
+  "source_experiment": "event_masked_pipeline_002",
+  "source_science_verification": "08_REFERENCE/project/outputs/nyc_stage1/event_masked_pipeline_002/verification.json",
+  "portable_content_checks": {
+    "markdown_documents": 42,
+    "markdown_links_verified": 258,
+    "notebook_markdown_links_verified": 28,
+    "notebook_saved_code_cells": 32,
+    "notebook_embedded_pngs": 38,
+    "course_html_links_verified": 28,
+    "course_html_embedded_pngs": 38
+  },
+  "zip_extraction_test": "Both report files, their identical figure payloads, hashes and internal links checked inside a separately extracted copy.",
+  "published_payload_files_excluding_manifest": 150,
+  "source_experiment_manifest_entries_verified": 103,
+  "source_package_manifest_entries_verified": 49,
+  "model_artifact_sizes_and_hashes_verified": 30,
+  "canonical_model_weights_changed": false,
+  "experiment_artifacts_changed": false,
+  "saved_scores_verified": 216,
+  "saved_paired_contrasts_verified": 486,
+  "saved_c_ablation_rows_verified": 162,
+  "headline_results_verified": {
+    "c_line": [
+      "9.019",
+      "8.756",
+      "8.193"
+    ],
+    "a_event": "7.982",
+    "c_pool": "5.116",
+    "mae_pct": "6.42%",
+    "rmse_pct": "10.32%",
+    "mae_range": "[-0.903, -0.310]",
+    "rmse_range": "[-2.521, -0.886]",
+    "matched_events": 56,
+    "paired_weeks": 12
+  },
+  "saved_result_rounding_and_percentages_checked": true,
+  "course_report_archived_link_targets_reviewed": 25,
+  "distinct_project_only_references": 56,
+  "python_source_files_parsed": 21,
+  "large_training_arrays_raw_trips_or_weight_binaries_included": false,
+  "duplicated_notebooks_included": false,
+  "training_performed": false,
+  "held_out_outcomes_accessed": false,
+  "published_externally": false,
+  "notebook_verification": {
+    "clean_kernel_execution": "pass",
+    "code_cells_executed": 32,
+    "saved_tabular_outputs_reproduced": 45,
+    "saved_narrative_outputs_reproduced": 16,
+    "figure_outputs_regenerated": 38,
+    "figure_outputs_byte_identical": 38,
+    "authoritative_notebook_sha256": "124d87bfd66d4ab5b8e594fc084fbd47fe8847713d4f3286c459397ac3167a1c",
+    "heldout_cells_executed": false,
+    "training_performed": false,
+    "original_cells_preserved": 73,
+    "release_cells": 75,
+    "additive_markdown_cells": 2,
+    "canonical_score_rows_matched": 12,
+    "canonical_score_triplets_matched": 72,
+    "canonical_event_contrasts_matched": 6,
+    "canonical_forward_fit_rows_matched": 3,
+    "system_c_matched_event_mae": [
+      9.019,
+      8.756,
+      8.193
+    ],
+    "incremental_event_mae_reduction_pct": 6.42,
+    "original_code_and_saved_figure_payloads_preserved": true,
+    "markdown_source_and_displayed_links_localized": true,
+    "offline_html_generated_from_release_notebook": true,
+    "report_sha256": {
+      "08_REFERENCE/nyc_final.ipynb": "38c6b9c855156503bef1bc4dd2483017a6a4eb27530d9791b252b1b7ec67e004",
+      "08_REFERENCE/COURSE_REPORT.html": "3bc4d7c958cf90644c7cea80c1160ced850fec291e6e9802960b13db66837b7f"
+    }
+  }
+}

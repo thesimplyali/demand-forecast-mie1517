@@ -1,0 +1,38 @@
+{
+  "nyc": {
+    "provider": "Iowa Environmental Mesonet (Iowa State University)",
+    "endpoint": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py",
+    "query": "data=tmpf,sknt,p01i,skyc1-4; 2022-12-24 to 2025-01-01 (UTC, end exclusive); tz=Etc/UTC; format=onlycomma; latlon=yes; missing=empty; trace=T; report_type=3,4",
+    "station": "NYC (Central Park)",
+    "retrieval_date": "2026-12-04",
+    "release_file": "central_park_asos.csv, sha256 5e3d59afb8e71b93a29fb0ef6622ed0f5a31dab73ebf2cca747d2cc79b528729",
+    "same_query_as": "the baseline release's weather acquisition, end date moved from 2024-10-01 to 2025-01-01",
+    "check": "the file starts with the release file byte for byte; every later row is from 2024-10-01 on",
+    "file": "nyc/weather.csv",
+    "sha256": "eb2a5c96fb6b3178d08313c40c9ff3b7582607a6d280051e3598e5bf1ecf66bf"
+  },
+  "chicago": {
+    "provider": "Iowa Environmental Mesonet (Iowa State University)",
+    "endpoint": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py",
+    "query": "data=tmpf,sknt,p01i,skyc1-4,wxcodes; 2022-12-24 to 2025-01-01 (UTC, end exclusive); tz=Etc/UTC; format=onlycomma; latlon=yes; missing=empty; trace=T; report_type=3,4",
+    "station": "MDW (Chicago Midway)",
+    "retrieval_date": "2026-12-05",
+    "release_file": "chicago_asos.csv, sha256 616c97ba6f2f4f92c74e4f10835cc8bf3dca516d5e924953c0586dd4e238655e",
+    "same_query_as": "the baseline release's weather acquisition, end date moved from 2024-10-01 to 2025-01-01",
+    "check": "the file starts with the release file byte for byte; every later row is from 2024-10-01 on",
+    "file": "chicago/weather.csv",
+    "sha256": "cbf19f7ae31c4f81f14ca8fdc8e492335f8922122d9d4f75e52f441a16947324"
+  },
+  "toronto": {
+    "provider": "Iowa Environmental Mesonet (Iowa State University)",
+    "endpoint": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py",
+    "query": "data=tmpf,sknt,p01i,skyc1-4,wxcodes; 2022-12-24 to 2025-01-01 (UTC, end exclusive); tz=Etc/UTC; format=onlycomma; latlon=yes; missing=empty; trace=T; report_type=3,4",
+    "station": "CYTZ (Toronto Billy Bishop)",
+    "retrieval_date": "2026-12-05",
+    "release_file": "toronto_asos.csv, sha256 8ce26e279ffd80ecb3c57372d92ce6b1be8d4a04dd62e56c146ca3ba3880b98f",
+    "same_query_as": "the baseline release's weather acquisition, end date moved from 2024-10-01 to 2025-01-01",
+    "check": "the file starts with the release file byte for byte; every later row is from 2024-10-01 on",
+    "file": "toronto/weather.csv",
+    "sha256": "640d448aa4f3c6d8db4299e4218efad3b9fb3784eec39c94ecce4f76164b2c8e"
+  }
+}

@@ -92,9 +92,9 @@ def page_lines(raw):
     return [line.strip() for line in text.split("\n") if line.strip()]
 
 
-def to_local(ts):
-    """ISO time with a UTC offset -> New York local time without a time zone."""
-    return pd.Timestamp(ts).tz_convert(TZ).tz_localize(None)
+def to_local(ts, tz=TZ):
+    """ISO time with a UTC offset -> local time in `tz` without a time zone."""
+    return pd.Timestamp(ts).tz_convert(tz).tz_localize(None)
 
 
 # --- Venue calendar parsers (one row per performance seen on one archived copy) -----------------
@@ -108,7 +108,7 @@ def _names(x):
     return str(x or "")
 
 
-def parse_msg(raw):
+def parse_msg(raw, tz=TZ):
     """MSG Entertainment venue pages (Madison Square Garden, Radio City, Beacon Theatre): the APP_STATE JSON."""
     m = re.search(r"window\.APP_STATE=(\{.*?\});?</script>", raw, re.S)
     if not m:
@@ -131,17 +131,17 @@ def parse_msg(raw):
         venue = (e.get("venue") or {}).get("name")
         sale = e.get("on_sale_date") if isinstance(e.get("on_sale_date"), dict) else {}
         sale_starts = [(sale.get("public") or {}).get("startDateTime")] + [p.get("startDateTime") for p in sale.get("presales") or []]
-        sale_starts = [to_local(s) for s in sale_starts if s]
+        sale_starts = [to_local(s, tz) for s in sale_starts if s]
         categories = [c.get("name") for c in e.get("category") or [] if isinstance(c, dict)]
         price = e.get("price") if isinstance(e.get("price"), dict) else {}
         for d in e["event_detail"]:
             if not d.get("startDateTime"):
                 continue
-            local = to_local(d["startDateTime"])
+            local = to_local(d["startDateTime"], tz)
             if local.hour == 0 and local.minute == 0 or local.time() == pd.Timestamp("23:59:59").time():
                 continue  # placeholder times
             rows.append(dict(venue=venue, title=e["name"].strip(), subtitle=(d.get("sub_title") or e.get("sub_title") or "").strip(),
-                             start_time=to_local(d["startDateTime"]), genre=_names(e.get("sub_category")),
+                             start_time=to_local(d["startDateTime"], tz), genre=_names(e.get("sub_category")),
                              categories=", ".join(c for c in categories if c and "Chase" not in c and "Presale" not in c),
                              on_sale=min(sale_starts) if sale_starts else pd.NaT,
                              price_min=price.get("min"), price_max=price.get("max"),
@@ -553,7 +553,8 @@ def _norm_title(t):
     return re.sub(r"[^A-Z0-9]", "", str(t).upper())
 
 
-def venue_events(listings, start="2023-01-01", end="2025-01-01"):
+def venue_events(listings, start="2023-01-01", end="2025-01-01", drop_venues=("The Chicago Theatre",),
+                 team_games=None, team_titles=r"^(?:New York|Brooklyn) (?:Knicks|Rangers|Nets|Liberty)\b"):
     """One row per performance, built from the archived listings seen before it.
 
     known_by is the first archived copy listing the performance, or the ticket on-sale date when that is earlier and
@@ -562,12 +563,13 @@ def venue_events(listings, start="2023-01-01", end="2025-01-01"):
     in later copies (moved or cancelled); date ranges over 10 days (these include set-up and take-down days).
     """
     L = listings.copy()
-    L = L[~L["venue"].isin(["The Chicago Theatre"])]
+    L = L[~L["venue"].isin(list(drop_venues))]
+    team_games = team_games or TEAM_GAMES
     L["room"] = np.where(L["venue"] == "The Theater at MSG", "The Theater at MSG", L.get("room", pd.Series("", index=L.index)).fillna(""))
     L["venue"] = L["venue"].replace({"The Theater at MSG": "Madison Square Garden"})
     L = L[(L["start_time"] >= start) & (L["start_time"] < end) & (L["seen"] < L["start_time"])]
-    games = (L["genre"].fillna("").str.contains(TEAM_GAMES) | L["categories"].fillna("").str.contains(TEAM_GAMES)
-             | L["title"].str.contains(r"^(?:New York|Brooklyn) (?:Knicks|Rangers|Nets|Liberty)\b"))
+    games = (L["genre"].fillna("").str.contains(team_games) | L["categories"].fillna("").str.contains(team_games)
+             | L["title"].str.contains(team_titles))
     L = L[~games & (L["title"].str.strip().str.len() > 1) & ~(L.get("n_days", pd.Series(np.nan, index=L.index)) > 10)]
     L["title"] = L["title"].str.replace(r"\s*[-|]\s*(?:low ticket warning|few tickets left|on sale now)\s*$", "",
                                         regex=True, case=False).str.strip()
@@ -694,17 +696,17 @@ def _doors(value, start):
     return t if start - pd.Timedelta(hours=4) <= t < start else None
 
 
-def classify_venue_event(r):
+def classify_venue_event(r, convention_venues=("Javits Center",)):
     """(category, subcategory, typical minutes) for one venue listing."""
     cats, genre, title = str(r.get("categories") or ""), str(r.get("genre") or ""), str(r["title"])
-    if r["venue"] == "Javits Center":
+    if r["venue"] in convention_venues:
         return "convention", "convention or trade show", None
     if re.search(r"graduation|commencement", title, re.I):
         return "other", "graduation ceremony", 180
     if re.search(r"job fair|conference|convention|expo\b", title, re.I):
         return "convention", "convention or fair", 180
     sport = re.search(r"Sport|College|Wrestling|WWE|Rodeo|Bull|Martial|Boxing", cats + " " + genre) or (
-        r["venue"] == "Barclays Center" and re.search(r"\bvs\.?\b|Boxing|Basketball|Championship|Classic|Draft|BIG3|"
+        not cats and re.search(r"\bvs\.?\b|Boxing|Basketball|Championship|Classic|Draft|BIG3|"
                                                       r"UFC|WWE|PBR|Fight|Bout", title))
     if sport:
         text = " ".join([cats, genre, title, str(r.get("info") or "")])
@@ -716,8 +718,8 @@ def classify_venue_event(r):
                                   (r"College|Classic|Super Saturday", "college sports", 150)]:
             if re.search(pat, text, re.I):
                 if sub == "basketball":
-                    sub = "college basketball" if re.search(r"College|St\. John|Classic|Big|Holiday Festival|PSAL",
-                                                            text) else "basketball"
+                    sub = "college basketball" if re.search(r"College|St\. John|Classic|Big|Holiday Festival|PSAL|DePaul|"
+                                                            r"Men's Basketball|Women's Basketball|NCAA", text) else "basketball"
                     if "Draft" in title:
                         sub = "NBA Draft"
                 return "sports", sub, minutes
@@ -730,22 +732,24 @@ def classify_venue_event(r):
     return "concert", (first.lower() if first and first.lower() not in ("other", "miscellaneous") else "music"), SHOW_MINUTES
 
 
-def venue_events_to_schema(ev, venues):
+def venue_events_to_schema(ev, venues, city=CITY, short_names=None, convention_venues=("Javits Center",)):
     """Venue performances in the shared columns, with pre-event text."""
-    mirage_timed = ev[(ev["venue"] == "Brooklyn Mirage") & ev["timed"]]["start_time"]
-    mirage_start = int(mirage_timed.dt.hour.median()) if len(mirage_timed) else 19
+    short_names = short_names or VENUE_SHORT
+    timed_hours = ev[ev["timed"]].groupby("venue")["start_time"].apply(lambda t: int(t.dt.hour.median()))
     rows = []
     for r in ev.to_dict("records"):
-        category, sub, minutes = classify_venue_event(r)
+        category, sub, minutes = classify_venue_event(r, convention_venues)
         start, end_basis = r["start_time"], None
-        if r["venue"] == "Javits Center":
+        usual = int(timed_hours.get(r["venue"], 19))
+        if r["venue"] in convention_venues:
             start = start.normalize() + pd.Timedelta(hours=CONVENTION_HOURS[0])
             end = start.normalize() + pd.Timedelta(hours=CONVENTION_HOURS[1])
             end_basis = f"typical convention hours ({CONVENTION_HOURS[0]}:00-{CONVENTION_HOURS[1]}:00)"
         elif not r["timed"]:
-            start = start.normalize() + pd.Timedelta(hours=mirage_start)
+            start = start.normalize() + pd.Timedelta(hours=usual)
             end = start.normalize() + pd.Timedelta(hours=23, minutes=55)
-            end_basis = f"typical hours from the venue's listings with times ({mirage_start}:00-23:55)"
+            end_basis = (f"typical hours from the venue's listings with times ({usual}:00-23:55)" if r["venue"] in timed_hours
+                         else f"typical evening hours ({usual}:00-23:55)")
         elif isinstance(r.get("end_clock"), str) and r["end_clock"]:
             end = pd.Timestamp(f"{start:%Y-%m-%d} {r['end_clock']}")
             end += pd.Timedelta(days=1) if end <= start else pd.Timedelta(0)
@@ -760,8 +764,8 @@ def venue_events_to_schema(ev, venues):
         title = _title_case(r["title"])
         sub_title = str(r.get("subtitle") or "").strip()
         name = f"{title}: {sub_title}" if sub_title and sub_title.lower() not in title.lower() else title
-        if category == "convention" and r["venue"] == "Javits Center":
-            text = [f"{name}, a convention or trade show at the Javits Center, Manhattan, New York City."]
+        if category == "convention" and r["venue"] in convention_venues:
+            text = [f"{name}, a convention or trade show at the {r['venue']}, {district}, {city}."]
             n = r.get("n_days")
             if pd.notna(n) and n > 1:
                 text.append(f"A {int(n)}-day event; this row is {_day(start)}.")
@@ -773,7 +777,7 @@ def venue_events_to_schema(ev, venues):
             if sub in ("comedy", "podcast", "family show", "theatre"):
                 label = {"comedy": "Comedy show", "podcast": "Live podcast show", "family show": "Family show",
                          "theatre": "Theatre show"}[sub]
-            text = [f"{label} at {place}, {district}, New York City: {name}."]
+            text = [f"{label} at {place}, {district}, {city}: {name}."]
             text.append(f"{_day(start)} at {_clock(start)}." if r["timed"] else f"Date: {_day(start)}.")
             if doors is not None:
                 text.append(f"Doors open {_clock(doors)}.")
@@ -788,10 +792,10 @@ def venue_events_to_schema(ev, venues):
         info = _first_sentences(r.get("info"))
         if info and not re.search(POST_EVENT_WORDS, info, re.I):
             text.append(info)
-        short = VENUE_SHORT[r["venue"]]
-        eid = f"{short}-{start:%Y%m%d}-" + (f"{start:%H%M}" if r["timed"] and r["venue"] != "Javits Center" else _slug(r["title"]))
+        short = short_names[r["venue"]]
+        eid = f"{short}-{start:%Y%m%d}-" + (f"{start:%H%M}" if r["timed"] and r["venue"] not in convention_venues else _slug(r["title"]))
         source = "Wayback Machine copy of the venue's event page"
-        rows.append(dict(event_id=eid, city=CITY, category=category, subcategory=sub, title=title, venue=r["venue"],
+        rows.append(dict(event_id=eid, city=city, category=category, subcategory=sub, title=title, venue=r["venue"],
                          district=district, location_type="venue", lat=venues.loc[r["venue"], "lat"],
                          lng=venues.loc[r["venue"], "lng"], start_time=start, expected_end_time=end,
                          end_time_basis=end_basis, known_by=r["known_by"], known_by_basis=r["known_by_basis"],
@@ -880,7 +884,9 @@ def permit_events(permits, geocoder, stations, years=(2023, 2024), min_stations=
             rows.append(dict(event_id=eid, city=CITY, category=cat, subcategory=sub, title=title,
                              venue=f"{r.event_borough} streets", district=r.event_borough, location_type="route",
                              lat=round(lat, 4), lng=round(lng, 4), start_time=start, expected_end_time=end,
-                             end_time_basis="permit end time", known_by=start - pd.Timedelta(days=PERMIT_KNOWN_DAYS),
+                             end_time_basis=(f"published finish time (streets reopen at {_clock(end)}; city permit)"
+                                             if sub == "open streets" else "permit end time"),
+                             known_by=start - pd.Timedelta(days=PERMIT_KNOWN_DAYS),
                              known_by_basis=(f"approved city event permit (listed on NYC Open Data for events in the "
                                              f"coming month); {PERMIT_KNOWN_DAYS} days before the start as a "
                                              f"conservative bound"),
@@ -975,14 +981,60 @@ CURATED_EVENTS = [
 NOT_HELD = [("Madison Square Garden", r"Madonna", ["2023-08-23", "2023-08-24", "2023-08-26", "2023-08-27"])]
 
 
-def curated_events(venues):
-    df = pd.DataFrame(CURATED_EVENTS)
+def curated_events(venues, events=None, city=CITY):
+    df = pd.DataFrame(CURATED_EVENTS if events is None else events)
     for col in ("start_time", "expected_end_time", "known_by"):
         df[col] = pd.to_datetime(df[col])
-    df["city"] = CITY
-    df["district"] = df["venue"].map(venues["borough"])
-    df["lat"], df["lng"] = df["venue"].map(venues["lat"]), df["venue"].map(venues["lng"])
+    df["city"] = city
+    for col, src in (("district", "borough"), ("lat", "lat"), ("lng", "lng")):  # rows away from a venue give their own
+        mapped = df["venue"].map(venues[src])
+        df[col] = df[col].fillna(mapped) if col in df else mapped
     return df
+
+
+# Daily hours published by the organisers, for rows already in the table: (title pattern, venue, day, open, close,
+# kind, source). "closing" for conventions and festivals, "finish" for a parade.
+NYCC = "NYCC schedule (newyorkcomiccon.com/en-us/explore/maps.html)"
+NYIAS = "New York Auto Show calendar of events (autoshowny.com)"
+MACYS = "NBC (nbc.com/nbc-insider)"
+PUBLISHED_HOURS = (
+    [(r"New York Comic Con", "Javits Center", f"{d:%Y-%m-%d}", "10:00", "17:00" if d.dayofweek == 6 else "19:00",
+      "closing", NYCC) for d in list(pd.date_range("2023-10-12", "2023-10-15")) + list(pd.date_range("2024-10-17", "2024-10-20"))]
+    + [(r"New York International Auto Show", "Javits Center", f"{d:%Y-%m-%d}", "10:00",
+        "19:00" if d.dayofweek == 6 else "22:00", "closing", NYIAS)
+       for d in list(pd.date_range("2023-04-07", "2023-04-16")) + list(pd.date_range("2024-03-29", "2024-04-07"))]
+    + [(r"Macys Thanksgiving Day Parade", "Manhattan streets", d, "08:30", "12:00", "finish", MACYS)
+       for d in ("2023-11-23", "2024-11-28")]
+)
+FIRST_DAYS = {r"New York Comic Con": ("2023-10-12", "2024-10-17"),
+              r"New York International Auto Show": ("2023-04-07", "2024-03-29")}
+
+
+def apply_published_hours(events, hours=PUBLISHED_HOURS, first_days=FIRST_DAYS):
+    """Replace assumed hours with the organiser's published daily hours for the matching rows.
+
+    The text gains the hours. known_by stays the first archived listing (or permit bound) unless that is less than
+    7 days before the event's first day, in which case it is 7 days before the first day: the hours were published
+    with the show schedule, before the show.
+    """
+    ev = events.copy()
+    for pattern, venue, day, t_open, t_close, kind, source in hours:
+        hit = (ev["title"].str.contains(pattern, case=False) & (ev["venue"] == venue)
+               & (ev["start_time"].dt.strftime("%Y-%m-%d") == day))
+        if hit.sum() != 1:
+            raise ValueError(f"{hit.sum()} rows match {pattern} on {day}")
+        i = ev.index[hit][0]
+        start, end = pd.Timestamp(f"{day} {t_open}"), pd.Timestamp(f"{day} {t_close}")
+        first = min((pd.Timestamp(f) for f in first_days.get(pattern, (day,)) if pd.Timestamp(f) <= start), default=start)
+        hours_text = f"{_clock(start)} to {_clock(end)}"
+        text = ev.at[i, "text"]
+        new_text = re.sub(r"\d{1,2}:\d\d [AP]M to \d{1,2}:\d\d [AP]M", hours_text, text, count=1)
+        ev.at[i, "text"] = new_text if new_text != text else f"{text} Open {hours_text}."
+        ev.at[i, "start_time"], ev.at[i, "expected_end_time"] = start, end
+        ev.at[i, "end_time_basis"] = f"published {kind} time ({hours_text}; {source})"
+        ev.at[i, "known_by"] = min(max(ev.at[i, "known_by"], first.normalize() - pd.Timedelta(days=7)),
+                                   start - pd.Timedelta(days=1))
+    return ev.sort_values(["start_time", "venue", "event_id"]).reset_index(drop=True)
 
 
 def drop_not_held(ev):
@@ -996,7 +1048,7 @@ ESPN_CFB = "https://site.api.espn.com/apis/site/v2/sports/football/college-footb
 BOWL_SELECTION_DAY = {2023: "2023-12-03", 2024: "2024-12-08"}
 
 
-def college_football(dates, venue="Yankee Stadium", venue_row=None):
+def college_football(dates, venue="Yankee Stadium", venue_row=None, tz=TZ, city=CITY, district="Bronx"):
     """College football games at a venue from ESPN's scoreboard (schedule fields only, never scores)."""
     rows = []
     for d in dates:
@@ -1008,7 +1060,7 @@ def college_football(dates, venue="Yankee Stadium", venue_row=None):
             teams = {x["homeAway"]: x["team"]["displayName"] for x in c["competitors"]}
             tv = ", ".join(dict.fromkeys(n for b in c.get("broadcasts", []) for n in b.get("names", [])))
             bowl = next((n["headline"] for n in c.get("notes", []) if n.get("headline")), "")
-            start = pd.Timestamp(e["date"]).tz_convert(TZ).tz_localize(None)
+            start = pd.Timestamp(e["date"]).tz_convert(tz).tz_localize(None)
             if bowl:
                 known_by = pd.Timestamp(BOWL_SELECTION_DAY[start.year]) + pd.Timedelta(hours=20)
                 basis = "bowl matchups announced on selection day"
@@ -1016,10 +1068,10 @@ def college_football(dates, venue="Yankee Stadium", venue_row=None):
                 known_by = start.normalize() - pd.Timedelta(days=30)
                 basis = "game scheduled years ahead; 30 days before as a conservative bound"
             what = bowl or "College football game"
-            text = (f"{what}: {teams['away']} vs. {teams['home']}. Venue: {venue}, Bronx, New York City. "
+            text = (f"{what}: {teams['away']} vs. {teams['home']}. Venue: {venue}, {district}, {city}. "
                     f"Scheduled start: {_day(start)} at {_clock(start)}." + (f" National TV: {tv}." if tv else ""))
-            rows.append(dict(event_id=f"espn-{e['id']}", city=CITY, category="sports", subcategory="college football",
-                             title=f"{what}: {teams['away']} vs. {teams['home']}", venue=venue, district="Bronx",
+            rows.append(dict(event_id=f"espn-{e['id']}", city=city, category="sports", subcategory="college football",
+                             title=f"{what}: {teams['away']} vs. {teams['home']}", venue=venue, district=district,
                              location_type="venue", lat=venue_row["lat"], lng=venue_row["lng"], start_time=start,
                              expected_end_time=start + pd.Timedelta(minutes=210), end_time_basis="typical duration (210 min)",
                              known_by=known_by, known_by_basis=basis, stage="postseason" if bowl else "regular",
@@ -1038,10 +1090,11 @@ SPORTS_SOURCES = {
 }
 
 
-def sports_to_schema(ev, durations):
+def sports_to_schema(ev, durations, city=CITY, sources=None):
     """League games (src.events.build_events output) in the shared columns."""
+    sources = sources or SPORTS_SOURCES
     return pd.DataFrame({
-        "event_id": ev.event_id, "city": CITY, "category": ev.category, "subcategory": ev.league, "title": ev.title,
+        "event_id": ev.event_id, "city": city, "category": ev.category, "subcategory": ev.league, "title": ev.title,
         "venue": ev.venue, "district": ev.borough, "location_type": "venue", "lat": ev.lat, "lng": ev.lng,
         "start_time": ev.start_time, "expected_end_time": ev.expected_end_time,
         "end_time_basis": ev.league.map(lambda l: f"typical duration ({durations[l]} min)"),
@@ -1050,29 +1103,32 @@ def sports_to_schema(ev, durations):
                                    "30 days before the team's first home game of the season"),
         "stage": ev.stage, "round": ev["round"], "game_number": ev.game_number.astype("Int64"),
         "home_team": ev.home_team, "away_team": ev.away_team, "national_tv": ev.national_tv.replace("", None),
-        "text": ev.text, "source_name": ev.league.map(lambda l: SPORTS_SOURCES[l][0]),
-        "source_url": ev.apply(lambda r: SPORTS_SOURCES[r.league][1](r), axis=1),
+        "text": ev.text, "source_name": ev.league.map(lambda l: sources[l][0]),
+        "source_url": ev.apply(lambda r: sources[r.league][1](r), axis=1),
     })
 
 
-LEAGUES = {"MLB", "NBA", "NHL", "WNBA", "MLS", "college football"}
+LEAGUES = {"MLB", "NBA", "NHL", "WNBA", "MLS", "NFL", "NWSL", "CFL", "college football"}
 FINALES = {"New Year's Eve celebration", "tree lighting", "fireworks"}
 
 
 def end_is_known(events):
     """Rows whose end time is reliable enough to forecast demand after the event ends.
 
-    League and college football games (scheduled start plus a steady game length) and one-off events that end at a
-    fixed finale (ball drop, tree lighting, fireworks).
+    League and college football games (scheduled start plus a steady game length), one-off events that end at a
+    fixed finale (ball drop, tree lighting, fireworks), and events with a published closing or finish time that was
+    checked against the organiser's schedule (conventions, festivals, a parade's end, streets reopening).
     """
-    return events["subcategory"].isin(LEAGUES) | events["subcategory"].isin(FINALES)
+    return (events["subcategory"].isin(LEAGUES) | events["subcategory"].isin(FINALES)
+            | events["end_time_basis"].str.startswith(("published closing time", "published finish time"), na=False))
 
 
-def covered(events, coverage):
+def covered(events, coverage, street_venues=None):
     """Rows at locations the coverage filter keeps (for "Keep from <year>", only events from that year on)."""
     decision = events["venue"].map(coverage["decision"]).fillna("")
     since = pd.to_numeric(decision.str.extract(r"Keep from (\d{4})")[0], errors="coerce")
-    return (decision == "Keep") | (since.notna() & (events["start_time"].dt.year >= since)) | events["venue"].isin(STREET_VENUES)
+    street_venues = STREET_VENUES if street_venues is None else street_venues
+    return (decision == "Keep") | (since.notna() & (events["start_time"].dt.year >= since)) | events["venue"].isin(street_venues)
 
 
 def combine(parts, start="2023-01-01", end="2025-01-01"):
@@ -1087,7 +1143,7 @@ def combine(parts, start="2023-01-01", end="2025-01-01"):
     return df.sort_values(["start_time", "venue", "event_id"]).reset_index(drop=True)
 
 
-def check_events(df, venues):
+def check_events(df, venues, bbox=((40.49, 40.92), (-74.27, -73.68)), city=CITY):
     """The checks from the extraction prompt; returns a list of problems (empty when all pass)."""
     problems = []
     if not df["event_id"].is_unique:
@@ -1104,9 +1160,9 @@ def check_events(df, venues):
     missing = set(df["venue"]) - set(venues["venue"])
     if missing:
         problems.append(f"venues missing from the venue table: {sorted(missing)}")
-    ok = df["lat"].between(40.49, 40.92) & df["lng"].between(-74.27, -73.68)
+    ok = df["lat"].between(*bbox[0]) & df["lng"].between(*bbox[1])
     if not ok.all():
-        problems.append(f"{(~ok).sum()} rows outside New York City")
+        problems.append(f"{(~ok).sum()} rows outside {city}")
     body = df["text"].str.split(r"(?<=\.) ", n=1, regex=True).str[1].fillna("")  # after the sentence naming the event
     bad = body.str.contains(POST_EVENT_WORDS, case=False, regex=True)
     if bad.any():
@@ -1196,3 +1252,11 @@ def drop_league_games(venue_rows, games):
     """Venue-calendar rows at the same venue and start time as a league game (the game row is kept)."""
     taken = set(zip(games["venue"], games["start_time"]))
     return venue_rows[[(v, t) not in taken for v, t in zip(venue_rows["venue"], venue_rows["start_time"])]]
+
+
+def drop_same_day(venue_rows, games):
+    """Date-only venue rows on a day when the venue also hosts a game from the schedule tables (same event)."""
+    taken = set(zip(games["venue"], games["start_time"].dt.normalize()))
+    untimed = venue_rows["end_time_basis"].str.contains("hours", na=False)
+    same = [u and (v, t.normalize()) in taken for u, v, t in zip(untimed, venue_rows["venue"], venue_rows["start_time"])]
+    return venue_rows[~np.array(same, bool)]

@@ -1,0 +1,23 @@
+venue,kind,district,lat,lng,stations_2023,stations_2024,decision
+United Center,arena,Near West Side,41.8807,-87.6742,4,4,Keep
+Wrigley Field,stadium,Lake View,41.9484,-87.6553,9,14,Keep
+Guaranteed Rate Field,stadium,Armour Square,41.8299,-87.6338,4,4,Keep
+Soldier Field,stadium,Near South Side,41.8623,-87.6167,5,5,Keep
+Wintrust Arena,arena,Near South Side,41.8536,-87.6214,6,6,Keep
+The Chicago Theatre,theatre,Loop,41.8855,-87.6272,21,21,Keep
+Auditorium Theatre,theatre,Loop,41.8761,-87.625,18,18,Keep
+Civic Opera House,theatre,Loop,41.8823,-87.6376,25,25,Keep
+Credit Union 1 Arena,arena,Near West Side,41.8743,-87.6564,10,10,Keep
+McCormick Place,convention centre,Near South Side,41.8515,-87.617,4,4,Keep
+Huntington Bank Pavilion,amphitheatre,Near South Side,41.8634,-87.6091,2,2,Drop
+Aragon Ballroom,music venue,Uptown,41.9692,-87.6579,7,7,Keep
+Riviera Theatre,music venue,Uptown,41.9667,-87.6582,5,5,Keep
+The Salt Shed,music venue,West Town,41.9066,-87.6595,4,4,Keep
+Grant Park,festival grounds,Loop,41.8735,-87.6205,9,8,Keep
+Millennium Park,park,Loop,41.883,-87.624,19,19,Keep
+Union Park,festival grounds,Near West Side,41.8848,-87.6656,8,8,Keep
+Douglass Park,festival grounds,North Lawndale,41.8618,-87.6999,7,9,Keep
+Navy Pier,pier,Near North Side,41.8917,-87.6086,5,4,Keep
+Chicago Riverwalk (Wacker Dr),riverfront,Loop,41.8873,-87.6278,20,20,Keep
+North Avenue Beach,beach,Lincoln Park,41.9139,-87.625,2,2,Drop
+Chicago streets,street routes,Chicago,,,,,Per route

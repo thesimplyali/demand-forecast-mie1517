@@ -30,7 +30,7 @@ CANDIDATE_VENUES = pd.DataFrame([
 SPORTS_VENUES = CANDIDATE_VENUES.loc[["Madison Square Garden", "Barclays Center", "Yankee Stadium"],
                                      ["borough", "lat", "lng"]]
 
-TYPICAL_DURATION_MIN = {"MLB": 160, "NHL": 150, "NBA": 135, "WNBA": 120, "MLS": 115}
+TYPICAL_DURATION_MIN = {"MLB": 160, "NHL": 150, "NBA": 135, "WNBA": 120, "MLS": 115, "NWSL": 115, "NFL": 190, "CFL": 180}
 
 
 # --- Coverage filter -------------------------------------------------------------------------
@@ -58,8 +58,8 @@ def venue_coverage(stations, venues, radius_m=500, years=(2023, 2024), min_stati
 
 # --- Sports schedules ------------------------------------------------------------------------
 
-def utc_to_local(ts):
-    return pd.to_datetime(ts, utc=True).tz_convert(TZ).tz_localize(None)
+def utc_to_local(ts, tz=TZ):
+    return pd.to_datetime(ts, utc=True).tz_convert(tz).tz_localize(None)
 
 
 # Broadcast names in today's API data that did not exist under that name in 2023–24 (None = drop)
@@ -69,7 +69,9 @@ LATER_BROADCAST_NAMES = {
     "APPLE TV": "Apple TV+",  # renamed October 2025
     "ESPN APP": None,         # the ESPN app; ESPN is already listed
 }
-BROADCAST_SPELLING = {"HULU": "Hulu", "MAX": "Max", "TRUTV": "truTV"}
+BROADCAST_SPELLING = {"HULU": "Hulu", "MAX": "Max", "TRUTV": "truTV", "FOX": "FOX", "NFL NET": "NFL Network",
+                      "SN": "Sportsnet", "SN1": "Sportsnet One", "SNO": "Sportsnet Ontario", "TVAS": "TVA Sports",
+                      "TVAS2": "TVA Sports 2", "CBSSN": "CBS Sports Network"}
 
 
 def clean_broadcasts(names):
@@ -93,8 +95,9 @@ class LeagueSchedules:
     NBA_FEEDS = {"NBA": "https://data.nba.com/data/10s/v2015/json/mobile_teams/nba/{season}/league/00_full_schedule.json",
                  "WNBA": "https://data.wnba.com/data/5s/v2015/json/mobile_teams/wnba/{season}/league/10_full_schedule.json"}
 
-    def __init__(self, venues):
+    def __init__(self, venues, tz=TZ):
         self.venues = set(venues)
+        self.tz = tz
         self.session = requests.Session()
         self.session.headers["User-Agent"] = "Mozilla/5.0"
 
@@ -124,12 +127,14 @@ class LeagueSchedules:
                 rows.append(self._game(
                     "MLB", g["gamePk"], g["season"], "postseason" if post else ("regular" if gtype == "R" else "preseason"),
                     g["teams"]["home"]["team"]["name"], g["teams"]["away"]["team"]["name"], venue,
-                    utc_to_local(g["gameDate"]), self.MLB_ROUNDS.get(gtype), g.get("seriesGameNumber") if post else None, tv))
+                    utc_to_local(g["gameDate"], self.tz), self.MLB_ROUNDS.get(gtype), g.get("seriesGameNumber") if post else None, tv))
         return rows
 
-    def nhl(self, team="NYR", seasons=("20222023", "20232024", "20242025")):
+    def nhl(self, team="NYR", seasons=("20222023", "20232024", "20242025"), country="US"):
         stages = {1: "preseason", 2: "regular", 3: "postseason"}
-        name = lambda t: f"{t['placeName']['default']} {t['commonName']['default']}"
+        def name(t):  # "Utah" + "Utah Hockey Club" -> "Utah Hockey Club"
+            place, common = t["placeName"]["default"], t["commonName"]["default"]
+            return common if common.startswith(place) else f"{place} {common}"
         rows = []
         for season in seasons:
             for g in self._get(f"https://api-web.nhle.com/v1/club-schedule-season/{team}/{season}")["games"]:
@@ -137,10 +142,10 @@ class LeagueSchedules:
                 if venue not in self.venues or g["gameScheduleState"] != "OK":
                     continue
                 series = g.get("seriesStatus") or {}  # only round and game number are used
-                tv = [b["network"] for b in g.get("tvBroadcasts", []) if b["market"] == "N" and b["countryCode"] == "US"]
+                tv = [b["network"] for b in g.get("tvBroadcasts", []) if b["market"] == "N" and b["countryCode"] == country]
                 rows.append(self._game(
                     "NHL", g["id"], season, stages.get(g["gameType"], "other"), name(g["homeTeam"]), name(g["awayTeam"]),
-                    venue, utc_to_local(g["startTimeUTC"]), series.get("seriesTitle"), series.get("gameNumberOfSeries"), tv))
+                    venue, utc_to_local(g["startTimeUTC"], self.tz), series.get("seriesTitle"), series.get("gameNumberOfSeries"), tv))
         return rows
 
     def nba(self, league="NBA", teams=("NYK", "BKN"), seasons=(2022, 2023, 2024)):
@@ -157,14 +162,15 @@ class LeagueSchedules:
                 tv = [b["disp"] for b in g.get("bd", {}).get("b", []) if b["scope"] == "natl" and b["type"] == "tv"]
                 rows.append(self._game(
                     league, gid, season, stage, f"{g['h']['tc']} {g['h']['tn']}", f"{g['v']['tc']} {g['v']['tn']}",
-                    g["an"], pd.Timestamp(g["etm"]),
+                    g["an"], pd.Timestamp(g.get("htm") or g["etm"]),  # home-team local time
                     self.NBA_ROUNDS[league].get(int(gid[7])) if post else None, int(gid[9]) if post else None, tv))
         return rows
 
-    def mls(self, team_id=17606, seasons=(2023, 2024)):
+    def mls(self, team_id=17606, seasons=(2023, 2024), league="MLS", path="soccer/usa.1"):
+        """MLS (or another ESPN soccer league, e.g. NWSL "soccer/usa.nwsl") home games."""
         rows = []
         for season in seasons:
-            url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/{team_id}/schedule"
+            url = f"https://site.api.espn.com/apis/site/v2/sports/{path}/teams/{team_id}/schedule"
             for e in self._get(url, season=season)["events"]:
                 c = e["competitions"][0]
                 venue = c.get("venue", {}).get("fullName")
@@ -172,9 +178,30 @@ class LeagueSchedules:
                     continue
                 team = {t["homeAway"]: t["team"]["displayName"] for t in c["competitors"]}
                 post = "playoff" in e["seasonType"]["name"].lower()
-                rows.append(self._game("MLS", e["id"], season, "postseason" if post else "regular",
-                                       team["home"], team["away"], venue, utc_to_local(e["date"]),
+                rows.append(self._game(league, e["id"], season, "postseason" if post else "regular",
+                                       team["home"], team["away"], venue, utc_to_local(e["date"], self.tz),
                                        e["seasonType"]["name"] if post else None))
+        return rows
+
+    def espn(self, league, path, team, seasons=(2023, 2024), season_types=(1, 2, 3)):
+        """Any league on ESPN's team-schedule API (e.g. NFL "football/nfl", NWSL "soccer/usa.nwsl")."""
+        stages = {1: "preseason", 2: "regular", 3: "postseason"}
+        rows = []
+        for season in seasons:
+            for st in season_types:
+                url = f"https://site.api.espn.com/apis/site/v2/sports/{path}/teams/{team}/schedule"
+                for e in self._get(url, season=season, seasontype=st).get("events", []):
+                    c = e["competitions"][0]
+                    venue = c.get("venue", {}).get("fullName")
+                    if venue not in self.venues or not c["status"]["type"].get("completed"):
+                        continue
+                    side = {t["homeAway"]: t["team"]["displayName"] for t in c["competitors"]}
+                    tv = [b["media"]["shortName"] for b in c.get("broadcasts", [])
+                          if "media" in b and (b.get("market") or {}).get("type") == "National"]
+                    stage = stages.get(st, "other")
+                    rows.append(self._game(league, e["id"], season, stage, side["home"], side["away"], venue,
+                                           utc_to_local(e["date"], self.tz),
+                                           (e.get("week", {}) or {}).get("text") if stage == "postseason" else None, None, tv))
         return rows
 
 
@@ -182,12 +209,12 @@ STAGE_TEXT = {"preseason": "preseason game", "regular": "regular-season game",
               "postseason": "playoff game", "other": "special game"}
 
 
-def describe_game(g):
+def describe_game(g, city="New York City"):
     """Pre-event text for one game, built only from facts published before it."""
     t = g.start_time
     when = f"{t:%A}, {t:%B} {t.day}, {t.year} at {t.hour % 12 or 12}:{t:%M} {t:%p}"
     parts = [f"{g.league} {STAGE_TEXT[g.stage]}: {g.away_team} at {g.home_team}.",
-             f"Venue: {g.venue}, {g.borough}, New York City.",
+             f"Venue: {g.venue}, {g.borough}, {city}.",
              f"Scheduled start: {when}."]
     if g.stage == "postseason" and pd.notna(g["round"]):
         parts.append(f"{g['round']}, Game {int(g.game_number)}." if pd.notna(g.game_number) else f"{g['round']}.")
@@ -196,7 +223,7 @@ def describe_game(g):
     return " ".join(parts)
 
 
-def build_events(games, venues, start, end):
+def build_events(games, venues, start, end, city="New York City"):
     """Event table with venue location, expected end, known_by bound and pre-event text."""
     df = games.copy()
     first_home_game = df.groupby(["league", "season", "home_team"])["start_time"].transform("min")
@@ -206,7 +233,7 @@ def build_events(games, venues, start, end):
     df["expected_end_time"] = df["start_time"] + pd.to_timedelta(df["league"].map(TYPICAL_DURATION_MIN), unit="min")
     df["category"] = "sports"
     df["title"] = df["league"] + ": " + df["away_team"] + " at " + df["home_team"]
-    df["text"] = df.apply(describe_game, axis=1)
+    df["text"] = df.apply(describe_game, axis=1, city=city)
     cols = ["event_id", "category", "league", "season", "stage", "round", "game_number", "title",
             "home_team", "away_team", "venue", "borough", "lat", "lng",
             "start_time", "expected_end_time", "known_by", "national_tv", "text"]

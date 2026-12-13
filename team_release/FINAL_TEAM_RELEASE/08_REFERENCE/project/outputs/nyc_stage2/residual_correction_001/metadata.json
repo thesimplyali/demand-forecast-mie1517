@@ -1,0 +1,30 @@
+{
+  "created_utc": "2026-12-02T02:35:16.733005+00:00",
+  "source_commit": "f4ba1a5292cd94cfac17bc49d4ac94a80cb556b5",
+  "event_sha256": "730435318222b81429850cac647d0c4e26f203ed3df45e16a2cf6b59ce1e25d2",
+  "baseline_checkpoint_sha256": "7da1cc25eef03854f9e911e243b1a23035cf8354a50bfbba40dfddd0eecb9d1e",
+  "inputs_and_code_sha256": {
+    "inputs/events_model/nyc_events_model_569.csv": "730435318222b81429850cac647d0c4e26f203ed3df45e16a2cf6b59ce1e25d2",
+    "outputs/nyc_stage2/residual_correction_001/forward_folds.json": "befd45e67e91fdb70e869b93c808558eedb095053194d46f3fa47c8351529faf",
+    "outputs/nyc_stage2/event_analysis_001/metadata.json": "c18ab715c69a02f8ecf03862260e61af6d8aa8bb5cf95daf483c31a235488b31",
+    "outputs/nyc_stage2/event_analysis_001/coverage.json": "122f55a56b92fa9d34bd5bc95d0c1576ad60e0057cad0acfda1775be1e031b75",
+    "outputs/nyc_stage1/spatial_resolution_001/validation_common_grid.npz": "f0f15fdbb648eeafd83d78d0cf5d7bca5d7405be5c6c0c33334693b8c46ab790",
+    "outputs/nyc_stage1/spatial_resolution_001/cnn_lstm_1000m.pt": "7da1cc25eef03854f9e911e243b1a23035cf8354a50bfbba40dfddd0eecb9d1e",
+    "outputs/nyc_stage2/event_analysis_001/primary_cell_hour_errors.parquet": "77124a3f74f539678a4258e3bd6c5e5b6bf2a80b5617fd6edbeac12ad265e022",
+    "outputs/nyc_stage2/residual_correction_001/run_corrections.py": "515c31cca7af98dba21d47ed0fff7b2894747a9d97ffd9f3d56d40eed4d55236"
+  },
+  "environment": {
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "pyarrow": "26.0.1"
+  },
+  "validation_dates": {
+    "first": "2024-07-01 00:00:00",
+    "last": "2024-09-30 23:00:00",
+    "hours": 2208
+  },
+  "units": "departures per active 1,000 m cell-hour",
+  "bias_sign": "actual minus prediction"
+}

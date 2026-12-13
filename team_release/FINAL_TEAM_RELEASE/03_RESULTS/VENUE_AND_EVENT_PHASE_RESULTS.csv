@@ -1,0 +1,145 @@
+system,variant,scope,group_type,group,observations,events,units,MAE,RMSE,bias,windows,event_start_weeks
+A,baseline,matched_event,venue,Barclays Center,231,11,"departures per active 1,000 m cell-hour",18.93170231245297,26.50607619502051,8.47562059179529,11,8
+A,baseline,matched_event,venue,Madison Square Garden,56,2,"departures per active 1,000 m cell-hour",34.87619154793876,47.10953739021219,19.679855074201317,2,1
+A,baseline,matched_event,venue,Yankee Stadium,1344,43,"departures per active 1,000 m cell-hour",5.238466851524637,7.140404691098192,-0.252434993614489,43,10
+A,baseline,matched_event,phase,after,639,56,"departures per active 1,000 m cell-hour",9.455380734056234,16.173138949874,1.802443301453004,56,12
+A,baseline,matched_event,phase,before,426,56,"departures per active 1,000 m cell-hour",9.94308332566704,19.358649832553397,2.962376670113632,56,12
+A,baseline,matched_event,phase,during,566,56,"departures per active 1,000 m cell-hour",7.406751143790425,11.493550397106452,1.621660429097357,56,12
+A,baseline,matched_control,venue,Barclays Center,567,11,"departures per active 1,000 m cell-hour",14.150134105186956,18.583678780893084,4.703685232743212,27,8
+A,baseline,matched_control,venue,Madison Square Garden,112,2,"departures per active 1,000 m cell-hour",32.09276178904942,42.9617097179206,20.60842834200178,4,1
+A,baseline,matched_control,venue,Yankee Stadium,2888,43,"departures per active 1,000 m cell-hour",4.2019038026815165,5.502329726630115,-1.28292151865965,92,10
+A,baseline,matched_control,phase,after,1395,56,"departures per active 1,000 m cell-hour",6.036743240381674,9.267501289186846,-0.259527633587519,123,12
+A,baseline,matched_control,phase,before,930,56,"departures per active 1,000 m cell-hour",8.875090130057835,16.550542689031563,1.8511776989473712,123,12
+A,baseline,matched_control,phase,during,1242,56,"departures per active 1,000 m cell-hour",7.077357309271713,12.095567380257473,0.785286879662188,123,12
+A,calendar,matched_event,venue,Barclays Center,231,11,"departures per active 1,000 m cell-hour",17.268522691933107,24.7042671640355,2.1081921713692804,11,8
+A,calendar,matched_event,venue,Madison Square Garden,56,2,"departures per active 1,000 m cell-hour",26.664275305611746,34.6077250328587,7.583890914916992,2,1
+A,calendar,matched_event,venue,Yankee Stadium,1344,43,"departures per active 1,000 m cell-hour",5.216955054569928,7.16600922095644,0.0613348409595382,43,10
+A,calendar,matched_event,phase,after,639,56,"departures per active 1,000 m cell-hour",9.202360903105092,15.821205986270147,1.7803932320740492,56,12
+A,calendar,matched_event,phase,before,426,56,"departures per active 1,000 m cell-hour",7.944830987247682,14.07505189987658,-0.8563122442435651,56,12
+A,calendar,matched_event,phase,during,566,56,"departures per active 1,000 m cell-hour",7.545371168337406,11.631285743677386,0.3957448572452579,56,12
+A,calendar,matched_control,venue,Barclays Center,567,11,"departures per active 1,000 m cell-hour",12.89752133928164,17.13437556098264,-1.4440183237001494,27,8
+A,calendar,matched_control,venue,Madison Square Garden,112,2,"departures per active 1,000 m cell-hour",25.03588465281895,34.5120452360122,7.973666667938232,4,1
+A,calendar,matched_control,venue,Yankee Stadium,2888,43,"departures per active 1,000 m cell-hour",4.140772877119745,5.488371028158888,-0.9848456598729606,92,10
+A,calendar,matched_control,phase,after,1395,56,"departures per active 1,000 m cell-hour",5.767760648574464,9.080418329930064,-0.2491417317675849,123,12
+A,calendar,matched_control,phase,before,930,56,"departures per active 1,000 m cell-hour",7.726010267844512,13.322704335566948,-2.0359344569640974,123,12
+A,calendar,matched_control,phase,during,1242,56,"departures per active 1,000 m cell-hour",6.735025520347768,11.418390591926,-0.3736039261584954,123,12
+A,structured,matched_event,venue,Barclays Center,231,11,"departures per active 1,000 m cell-hour",16.323628751746504,22.649247114534884,1.0022817091508345,11,8
+A,structured,matched_event,venue,Madison Square Garden,56,2,"departures per active 1,000 m cell-hour",25.19363362448556,31.472713100668777,5.980907576424735,2,1
+A,structured,matched_event,venue,Yankee Stadium,1344,43,"departures per active 1,000 m cell-hour",5.0477109487443865,6.8663420478213535,-0.1208845014216694,43,10
+A,structured,matched_event,phase,after,639,56,"departures per active 1,000 m cell-hour",8.35445800198922,13.770471838719892,1.5847564925040518,56,12
+A,structured,matched_event,phase,before,426,56,"departures per active 1,000 m cell-hour",8.068325777138982,13.768550568438616,-1.741196706181481,56,12
+A,structured,matched_event,phase,during,566,56,"departures per active 1,000 m cell-hour",7.407416790723801,11.433740862900516,0.1754984791789736,56,12
+A,structured,matched_control,venue,Barclays Center,567,11,"departures per active 1,000 m cell-hour",12.866801459379872,17.018271306208693,-1.213568790650471,27,8
+A,structured,matched_control,venue,Madison Square Garden,112,2,"departures per active 1,000 m cell-hour",25.27132732527597,34.959331690170046,9.83014668737139,4,1
+A,structured,matched_control,venue,Yankee Stadium,2888,43,"departures per active 1,000 m cell-hour",4.141350222259538,5.494448880634907,-0.9689577978201304,92,10
+A,structured,matched_control,phase,after,1395,56,"departures per active 1,000 m cell-hour",5.799166078230849,9.103729045586345,-0.1839183047610932,123,12
+A,structured,matched_control,phase,before,930,56,"departures per active 1,000 m cell-hour",7.695147037092181,13.290442357371408,-1.8174144202872875,123,12
+A,structured,matched_control,phase,during,1242,56,"departures per active 1,000 m cell-hour",6.73369763908346,11.489258856490627,-0.2610278648605186,123,12
+A,gated,matched_event,venue,Barclays Center,231,11,"departures per active 1,000 m cell-hour",17.37778984003769,24.01785876213775,7.3697101956322095,11,8
+A,gated,matched_event,venue,Madison Square Garden,56,2,"departures per active 1,000 m cell-hour",31.774065562656947,42.01388011054913,18.076875959123885,2,1
+A,gated,matched_event,venue,Yankee Stadium,1344,43,"departures per active 1,000 m cell-hour",5.068051187921798,6.8310512526587575,-0.4346542707659873,43,10
+A,gated,matched_event,phase,after,639,56,"departures per active 1,000 m cell-hour",8.624347449295106,14.176648446321206,1.6068065788537738,56,12
+A,gated,matched_event,phase,before,426,56,"departures per active 1,000 m cell-hour",9.389088663494304,17.742929490755166,2.077492874825285,56,12
+A,gated,matched_event,phase,during,566,56,"departures per active 1,000 m cell-hour",7.280672361275981,11.30725150783749,1.4014140890822524,56,12
+A,gated,matched_control,venue,Barclays Center,567,11,"departures per active 1,000 m cell-hour",14.150134105186956,18.583678780893084,4.703685232743212,27,8
+A,gated,matched_control,venue,Madison Square Garden,112,2,"departures per active 1,000 m cell-hour",32.09276178904942,42.9617097179206,20.60842834200178,4,1
+A,gated,matched_control,venue,Yankee Stadium,2888,43,"departures per active 1,000 m cell-hour",4.2019038026815165,5.502329726630115,-1.28292151865965,92,10
+A,gated,matched_control,phase,after,1395,56,"departures per active 1,000 m cell-hour",6.036743240381674,9.267501289186846,-0.259527633587519,123,12
+A,gated,matched_control,phase,before,930,56,"departures per active 1,000 m cell-hour",8.875090130057835,16.550542689031563,1.8511776989473712,123,12
+A,gated,matched_control,phase,during,1242,56,"departures per active 1,000 m cell-hour",7.077357309271713,12.095567380257473,0.785286879662188,123,12
+B,baseline,matched_event,venue,Barclays Center,231,11,"departures per active 1,000 m cell-hour",19.435862058168883,27.082807772228705,9.335837888511229,11,8
+B,baseline,matched_event,venue,Madison Square Garden,56,2,"departures per active 1,000 m cell-hour",36.12916619437081,51.42804728908777,22.84880093165806,2,1
+B,baseline,matched_event,venue,Yankee Stadium,1344,43,"departures per active 1,000 m cell-hour",5.341339064384516,7.249809339768211,-0.1171891386450525,43,10
+B,baseline,matched_event,phase,after,639,56,"departures per active 1,000 m cell-hour",9.717027331037183,16.448640670262723,2.53371674307282,56,12
+B,baseline,matched_event,phase,before,426,56,"departures per active 1,000 m cell-hour",10.475264323254429,21.171918264355877,3.5337878650143035,56,12
+B,baseline,matched_event,phase,during,566,56,"departures per active 1,000 m cell-hour",7.2631268934125,11.120263569414323,1.2861629227797196,56,12
+B,baseline,matched_control,venue,Barclays Center,567,11,"departures per active 1,000 m cell-hour",14.415264060831005,19.10711263048985,5.15169044593712,27,8
+B,baseline,matched_control,venue,Madison Square Garden,112,2,"departures per active 1,000 m cell-hour",33.952290228434975,45.36996452305331,22.79708886146545,4,1
+B,baseline,matched_control,venue,Yankee Stadium,2888,43,"departures per active 1,000 m cell-hour",4.260671178635996,5.552456567989931,-1.12658682660275,92,10
+B,baseline,matched_control,phase,after,1395,56,"departures per active 1,000 m cell-hour",6.287586488608253,9.826007632840051,0.4772476782066323,123,12
+B,baseline,matched_control,phase,before,930,56,"departures per active 1,000 m cell-hour",9.134429737541174,17.580879533443184,2.3580674117224083,123,12
+B,baseline,matched_control,phase,during,1242,56,"departures per active 1,000 m cell-hour",7.012197491993746,11.689849072546997,0.1765505696632084,123,12
+B,calendar,matched_event,venue,Barclays Center,231,11,"departures per active 1,000 m cell-hour",18.01988853520645,26.51577808992326,9.648525163724823,11,8
+B,calendar,matched_event,venue,Madison Square Garden,56,2,"departures per active 1,000 m cell-hour",31.907697268894744,43.27974095199161,22.33531093597412,2,1
+B,calendar,matched_event,venue,Yankee Stadium,1344,43,"departures per active 1,000 m cell-hour",5.176658361246717,7.334715113592336,1.4494975638325232,43,10
+B,calendar,matched_event,phase,after,639,56,"departures per active 1,000 m cell-hour",9.492205072135206,16.84851857869604,4.560961670937045,56,12
+B,calendar,matched_event,phase,before,426,56,"departures per active 1,000 m cell-hour",8.585540461398306,17.456444846301057,2.87002539279915,56,12
+B,calendar,matched_event,phase,during,566,56,"departures per active 1,000 m cell-hour",7.448456352133129,11.47866902171023,3.2382182927713505,56,12
+B,calendar,matched_control,venue,Barclays Center,567,11,"departures per active 1,000 m cell-hour",13.450786291606844,17.76318226180936,5.463112787422852,27,8
+B,calendar,matched_control,venue,Madison Square Garden,112,2,"departures per active 1,000 m cell-hour",32.49740648269653,42.80225346191508,22.171771935054235,4,1
+B,calendar,matched_control,venue,Yankee Stadium,2888,43,"departures per active 1,000 m cell-hour",4.049994490592063,5.4448542726154185,0.3068359360864112,92,10
+B,calendar,matched_control,phase,after,1395,56,"departures per active 1,000 m cell-hour",6.187619845831284,10.100356290301614,2.3517716436908045,123,12
+B,calendar,matched_control,phase,before,930,56,"departures per active 1,000 m cell-hour",7.901496926884332,15.1274609823748,1.6213509564598405,123,12
+B,calendar,matched_control,phase,during,1242,56,"departures per active 1,000 m cell-hour",6.952696322640848,11.952499619544296,2.043776954997272,123,12
+B,structured,matched_event,venue,Barclays Center,231,11,"departures per active 1,000 m cell-hour",16.747435053705654,23.73577996884749,8.625566177037886,11,8
+B,structured,matched_event,venue,Madison Square Garden,56,2,"departures per active 1,000 m cell-hour",28.03133262906756,38.53120332013425,18.96579735619681,2,1
+B,structured,matched_event,venue,Yankee Stadium,1344,43,"departures per active 1,000 m cell-hour",4.989641955079034,6.987726914319257,1.3219995201129056,43,10
+B,structured,matched_event,phase,after,639,56,"departures per active 1,000 m cell-hour",8.669474123607552,14.488831314261532,4.399179269751859,56,12
+B,structured,matched_event,phase,before,426,56,"departures per active 1,000 m cell-hour",8.123311836095084,16.168027690385323,2.211106943232673,56,12
+B,structured,matched_event,phase,during,566,56,"departures per active 1,000 m cell-hour",7.303973552903956,11.337823072345548,2.80158922732586,56,12
+B,structured,matched_control,venue,Barclays Center,567,11,"departures per active 1,000 m cell-hour",13.513619010582632,17.89846446071808,5.44013651504489,27,8
+B,structured,matched_control,venue,Madison Square Garden,112,2,"departures per active 1,000 m cell-hour",32.58120083808899,42.723537038938765,22.26049201829093,4,1
+B,structured,matched_control,venue,Yankee Stadium,2888,43,"departures per active 1,000 m cell-hour",4.053420609829623,5.441880007938543,0.2971215434568384,92,10
+B,structured,matched_control,phase,after,1395,56,"departures per active 1,000 m cell-hour",6.1919406214778245,10.101704340254406,2.3336252069209147,123,12
+B,structured,matched_control,phase,before,930,56,"departures per active 1,000 m cell-hour",7.993408145649092,15.275589492552406,1.7322956165742307,123,12
+B,structured,matched_control,phase,during,1242,56,"departures per active 1,000 m cell-hour",6.920115184851936,11.862907532120593,1.9331255915116456,123,12
+B,gated,matched_event,venue,Barclays Center,231,11,"departures per active 1,000 m cell-hour",17.74966266351345,24.18630474462004,8.312879149531907,11,8
+B,gated,matched_event,venue,Madison Square Garden,56,2,"departures per active 1,000 m cell-hour",32.054191725594656,44.89946595694747,19.4792868750436,2,1
+B,gated,matched_event,venue,Yankee Stadium,1344,43,"departures per active 1,000 m cell-hour",5.1494736772315255,6.915903031344519,-0.2448007957607606,43,10
+B,gated,matched_event,phase,after,639,56,"departures per active 1,000 m cell-hour",8.780444691962902,14.10738749007255,2.3719344268301645,56,12
+B,gated,matched_event,phase,before,426,56,"departures per active 1,000 m cell-hour",9.810550924390554,19.108101702680965,2.874869738483713,56,12
+B,gated,matched_event,phase,during,566,56,"departures per active 1,000 m cell-hour",7.146996597448987,10.99096831741622,0.8493009252207621,56,12
+B,gated,matched_control,venue,Barclays Center,567,11,"departures per active 1,000 m cell-hour",14.415264060831005,19.10711263048985,5.15169044593712,27,8
+B,gated,matched_control,venue,Madison Square Garden,112,2,"departures per active 1,000 m cell-hour",33.952290228434975,45.36996452305331,22.79708886146545,4,1
+B,gated,matched_control,venue,Yankee Stadium,2888,43,"departures per active 1,000 m cell-hour",4.260671178635996,5.552456567989931,-1.12658682660275,92,10
+B,gated,matched_control,phase,after,1395,56,"departures per active 1,000 m cell-hour",6.287586488608253,9.826007632840051,0.4772476782066323,123,12
+B,gated,matched_control,phase,before,930,56,"departures per active 1,000 m cell-hour",9.134429737541174,17.580879533443184,2.3580674117224083,123,12
+B,gated,matched_control,phase,during,1242,56,"departures per active 1,000 m cell-hour",7.012197491993746,11.689849072546997,0.1765505696632084,123,12
+C,baseline,matched_event,venue,Barclays Center,231,11,"departures per active 1,000 m cell-hour",18.31265537047283,25.61887375222032,5.39914491166284,11,8
+C,baseline,matched_event,venue,Madison Square Garden,56,2,"departures per active 1,000 m cell-hour",40.10885960715157,61.42394712448706,19.299514906747,2,1
+C,baseline,matched_event,venue,Yankee Stadium,1344,43,"departures per active 1,000 m cell-hour",5.195288521543986,7.21427586434584,0.5204742726470744,43,10
+C,baseline,matched_event,phase,after,639,56,"departures per active 1,000 m cell-hour",9.298995218697996,15.78167297678659,2.0382438629629123,56,12
+C,baseline,matched_event,phase,before,426,56,"departures per active 1,000 m cell-hour",10.348732449646509,23.806193811988884,3.717982371115968,56,12
+C,baseline,matched_event,phase,during,566,56,"departures per active 1,000 m cell-hour",7.309874412736723,11.122780574650315,0.4528512679750012,56,12
+C,baseline,matched_control,venue,Barclays Center,567,11,"departures per active 1,000 m cell-hour",13.863222897138774,18.15831551566014,1.626619690424436,27,8
+C,baseline,matched_control,venue,Madison Square Garden,112,2,"departures per active 1,000 m cell-hour",36.23496913909912,55.67800428152151,18.22188104901995,4,1
+C,baseline,matched_control,venue,Yankee Stadium,2888,43,"departures per active 1,000 m cell-hour",4.074250654830542,5.407415501839091,-0.5677333489872087,92,10
+C,baseline,matched_control,phase,after,1395,56,"departures per active 1,000 m cell-hour",5.966861891079812,9.277690138123685,-0.0762154807376048,123,12
+C,baseline,matched_control,phase,before,930,56,"departures per active 1,000 m cell-hour",9.237100903447423,20.962280830251125,2.7876633103227326,123,12
+C,baseline,matched_control,phase,during,1242,56,"departures per active 1,000 m cell-hour",6.768563744138985,11.106714414877338,-0.9071139744261192,123,12
+C,calendar,matched_event,venue,Barclays Center,231,11,"departures per active 1,000 m cell-hour",17.231233456434108,25.00145985286634,4.952431137943681,11,8
+C,calendar,matched_event,venue,Madison Square Garden,56,2,"departures per active 1,000 m cell-hour",39.09394659314837,57.57750404026882,28.65702451978411,2,1
+C,calendar,matched_event,venue,Yankee Stadium,1344,43,"departures per active 1,000 m cell-hour",5.176367633230365,7.377953501906913,1.653354901523388,43,10
+C,calendar,matched_event,phase,after,639,56,"departures per active 1,000 m cell-hour",9.061365042413982,15.728495829480782,3.2205430276337133,56,12
+C,calendar,matched_event,phase,before,426,56,"departures per active 1,000 m cell-hour",9.486104555250634,22.06364640606524,3.872201139905624,56,12
+C,calendar,matched_event,phase,during,566,56,"departures per active 1,000 m cell-hour",7.550269777043943,11.535738136298017,2.4071960443896923,56,12
+C,calendar,matched_control,venue,Barclays Center,567,11,"departures per active 1,000 m cell-hour",12.519580007459522,16.70906065841999,1.120093804933292,27,8
+C,calendar,matched_control,venue,Madison Square Garden,112,2,"departures per active 1,000 m cell-hour",37.75926045009068,54.71752255473728,28.141591208321707,4,1
+C,calendar,matched_control,venue,Yankee Stadium,2888,43,"departures per active 1,000 m cell-hour",3.988943574410696,5.399790017648675,0.4597185065841935,92,10
+C,calendar,matched_control,phase,after,1395,56,"departures per active 1,000 m cell-hour",5.7308628356241895,9.141573171973643,1.0300277219395393,123,12
+C,calendar,matched_control,phase,before,930,56,"departures per active 1,000 m cell-hour",8.74799187111831,19.687616466858564,2.8255528337839584,123,12
+C,calendar,matched_control,phase,during,1242,56,"departures per active 1,000 m cell-hour",6.644715676409384,11.43315284185275,1.0139031250561987,123,12
+C,structured,matched_event,venue,Barclays Center,231,11,"departures per active 1,000 m cell-hour",15.711911073494782,21.9984559232653,3.593550562342524,11,8
+C,structured,matched_event,venue,Madison Square Garden,56,2,"departures per active 1,000 m cell-hour",35.860813277108335,51.43389718242049,26.609536715916224,2,1
+C,structured,matched_event,venue,Yankee Stadium,1344,43,"departures per active 1,000 m cell-hour",4.9830206514791,7.036986826183884,1.6133172385815369,43,10
+C,structured,matched_event,phase,after,639,56,"departures per active 1,000 m cell-hour",8.070258551173739,13.17387202921167,2.987918677547621,56,12
+C,structured,matched_event,phase,before,426,56,"departures per active 1,000 m cell-hour",9.198434496387131,20.227136857939225,3.338948639198428,56,12
+C,structured,matched_event,phase,during,566,56,"departures per active 1,000 m cell-hour",7.356105632015636,11.29570633489356,2.0855407459395274,56,12
+C,structured,matched_control,venue,Barclays Center,567,11,"departures per active 1,000 m cell-hour",12.622255616287818,16.766366908675653,1.0431375077792575,27,8
+C,structured,matched_control,venue,Madison Square Garden,112,2,"departures per active 1,000 m cell-hour",37.12828390938896,54.16657288718218,27.377527781895232,4,1
+C,structured,matched_control,venue,Yankee Stadium,2888,43,"departures per active 1,000 m cell-hour",3.991302928165352,5.402832862741502,0.4768698604525803,92,10
+C,structured,matched_control,phase,after,1395,56,"departures per active 1,000 m cell-hour",5.747257153207938,9.135877457254292,1.0557696557500291,123,12
+C,structured,matched_control,phase,before,930,56,"departures per active 1,000 m cell-hour",8.745769464425624,19.582234715413424,2.886415295953315,123,12
+C,structured,matched_control,phase,during,1242,56,"departures per active 1,000 m cell-hour",6.621934970249496,11.353879836940262,0.8317088123174416,123,12
+C,gated,matched_event,venue,Barclays Center,231,11,"departures per active 1,000 m cell-hour",16.510317831328422,22.72677153652869,4.040263964500262,11,8
+C,gated,matched_event,venue,Madison Square Garden,56,2,"departures per active 1,000 m cell-hour",37.00081852504185,54.60184314357245,17.25202751159668,2,1
+C,gated,matched_event,venue,Yankee Stadium,1344,43,"departures per active 1,000 m cell-hour",4.999948961988239,6.872726952178154,0.4804366157696493,43,10
+C,gated,matched_event,phase,after,639,56,"departures per active 1,000 m cell-hour",8.295719850394459,13.323887387659642,1.8056195510758293,56,12
+C,gated,matched_event,phase,before,426,56,"departures per active 1,000 m cell-hour",9.830729300244933,21.705782559776715,3.184729886729093,56,12
+C,gated,matched_event,phase,during,566,56,"departures per active 1,000 m cell-hour",7.1709400812784825,10.885427518885416,0.1311957275583631,56,12
+C,gated,matched_control,venue,Barclays Center,567,11,"departures per active 1,000 m cell-hour",13.863222897138774,18.15831551566014,1.626619690424436,27,8
+C,gated,matched_control,venue,Madison Square Garden,112,2,"departures per active 1,000 m cell-hour",36.23496913909912,55.67800428152151,18.22188104901995,4,1
+C,gated,matched_control,venue,Yankee Stadium,2888,43,"departures per active 1,000 m cell-hour",4.074250654830542,5.407415501839091,-0.5677333489872087,92,10
+C,gated,matched_control,phase,after,1395,56,"departures per active 1,000 m cell-hour",5.966861891079812,9.277690138123685,-0.0762154807376048,123,12
+C,gated,matched_control,phase,before,930,56,"departures per active 1,000 m cell-hour",9.237100903447423,20.962280830251125,2.7876633103227326,123,12
+C,gated,matched_control,phase,during,1242,56,"departures per active 1,000 m cell-hour",6.768563744138985,11.106714414877338,-0.9071139744261192,123,12
