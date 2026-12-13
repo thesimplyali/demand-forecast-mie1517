@@ -1,0 +1,26 @@
+venue,kind,district,lat,lng,stations_2023,stations_2024,decision
+Madison Square Garden,arena,Manhattan,40.7505,-73.9934,17,18,Keep
+Barclays Center,arena,Brooklyn,40.6826,-73.9754,12,13,Keep
+Yankee Stadium,stadium,Bronx,40.8292,-73.9265,13,13,Keep
+Radio City Music Hall,theatre,Manhattan,40.76,-73.98,17,18,Keep
+Beacon Theatre,theatre,Manhattan,40.7805,-73.9812,11,10,Keep
+Terminal 5,music venue,Manhattan,40.7697,-73.9925,8,8,Keep
+Javits Center,convention centre,Manhattan,40.7577,-74.0027,6,6,Keep
+Brooklyn Mirage,music venue,Brooklyn,40.711,-73.9265,5,5,Keep
+Kings Theatre,theatre,Brooklyn,40.646,-73.9575,10,10,Keep
+Randall's Island,festival grounds,Manhattan,40.7954,-73.923,3,3,Keep
+Citi Field,stadium,Queens,40.7571,-73.8458,0,2,Drop
+USTA Tennis Center,stadium,Queens,40.75,-73.847,0,0,Drop
+Forest Hills Stadium,stadium,Queens,40.7197,-73.8467,0,0,Drop
+Maimonides Park,stadium,Brooklyn,40.5745,-73.9845,0,0,Drop
+Times Square,public square,Manhattan,40.758,-73.9855,11,12,Keep
+Rockefeller Center,plaza,Manhattan,40.7587,-73.9787,16,17,Keep
+Central Park Great Lawn,festival grounds,Manhattan,40.7812,-73.9665,2,2,Drop
+East River waterfront (Midtown),waterfront,Manhattan,40.744,-73.97,3,4,Keep
+Hudson River waterfront (W 14-34 St),waterfront,Manhattan,40.7505,-74.0085,2,4,Keep from 2024
+Flushing Meadows Corona Park,festival grounds,Queens,40.744,-73.844,0,0,Drop
+Manhattan streets,street routes,Manhattan,,,,,Per route
+Bronx streets,street routes,Bronx,,,,,Per route
+Brooklyn streets,street routes,Brooklyn,,,,,Per route
+Queens streets,street routes,Queens,,,,,Per route
+Staten Island streets,street routes,Staten Island,,,,,Per route

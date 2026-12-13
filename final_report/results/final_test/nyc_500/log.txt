@@ -1,0 +1,204 @@
+nyc, 500 m grid; device: cuda (Tesla T4)
+baselines: relu output, grid 58 x 32, scale 310
+FINAL TEST: the October-December 2024 quarter is scored once, with the recipe fixed on validation
+demand: 17544 hours to 2024-12-31 23:00:00, targets: train 12897, val 2208, test 2189
+events: 549 point-venue events (3 repeated starts get no post-event window); rebuilt mask matches the baselines' training (39119 masked training entries); adapter works on the 39 x 18 cells around the venues
+baseline MAE on post-event cell-hours: train 3.705, val 3.852, test 5.473
+fit: 1110 hours with post-event cells, 15935 post-event cell-hours, 328 events
+holdout: 288 hours with post-event cells, 4032 post-event cell-hours, 88 events
+train: 1398 hours with post-event cells, 19967 post-event cell-hours, 416 events
+val: 210 hours with post-event cells, 2672 post-event cell-hours, 58 events
+test: 238 hours with post-event cells, 3384 post-event cell-hours, 68 events
+baseline validation MAE on all active cell-hours: 2.3986 (baseline release: 2.3985)
+flag validation MAE on all active cell-hours: 2.3849 (baseline release: 2.3849)
+baseline / flag test MAE on all active cell-hours: 2.007 / 1.963
+variant llm: 31 event inputs
+    seed 0: 11 epochs (holdout MSE 4.372e-04 vs baseline 5.824e-04, -24.9%), refit on the whole training period
+    seed 1: 15 epochs (holdout MSE 4.288e-04 vs baseline 5.824e-04, -26.4%), refit on the whole training period
+    seed 2: 12 epochs (holdout MSE 4.348e-04 vs baseline 5.824e-04, -25.4%), refit on the whole training period
+    seed 3: 9 epochs (holdout MSE 4.384e-04 vs baseline 5.824e-04, -24.7%), refit on the whole training period
+    seed 4: 8 epochs (holdout MSE 4.362e-04 vs baseline 5.824e-04, -25.1%), refit on the whole training period
+    seed 5: 12 epochs (holdout MSE 4.380e-04 vs baseline 5.824e-04, -24.8%), refit on the whole training period
+    seed 6: 11 epochs (holdout MSE 4.351e-04 vs baseline 5.824e-04, -25.3%), refit on the whole training period
+    seed 7: 7 epochs (holdout MSE 4.328e-04 vs baseline 5.824e-04, -25.7%), refit on the whole training period
+    seed 8: 8 epochs (holdout MSE 4.416e-04 vs baseline 5.824e-04, -24.2%), refit on the whole training period
+    seed 9: 8 epochs (holdout MSE 4.349e-04 vs baseline 5.824e-04, -25.3%), refit on the whole training period
+    seed 10: 20 epochs (holdout MSE 4.332e-04 vs baseline 5.824e-04, -25.6%), refit on the whole training period
+    seed 11: 11 epochs (holdout MSE 4.373e-04 vs baseline 5.824e-04, -24.9%), refit on the whole training period
+    seed 12: 20 epochs (holdout MSE 4.262e-04 vs baseline 5.824e-04, -26.8%), refit on the whole training period
+    seed 13: 13 epochs (holdout MSE 4.323e-04 vs baseline 5.824e-04, -25.8%), refit on the whole training period
+    seed 14: 14 epochs (holdout MSE 4.381e-04 vs baseline 5.824e-04, -24.8%), refit on the whole training period
+    seed 15: 6 epochs (holdout MSE 4.378e-04 vs baseline 5.824e-04, -24.8%), refit on the whole training period
+    seed 16: 15 epochs (holdout MSE 4.338e-04 vs baseline 5.824e-04, -25.5%), refit on the whole training period
+    seed 17: 17 epochs (holdout MSE 4.267e-04 vs baseline 5.824e-04, -26.7%), refit on the whole training period
+    seed 18: 17 epochs (holdout MSE 4.294e-04 vs baseline 5.824e-04, -26.3%), refit on the whole training period
+    seed 19: 3 epochs (holdout MSE 4.397e-04 vs baseline 5.824e-04, -24.5%), refit on the whole training period
+  validation post-event MAE change vs baseline, one adapter: -0.425 [-0.576, -0.286]
+  validation post-event MAE change vs flag, one adapter: -0.402 [-0.533, -0.279]
+# Post-event adapter: nyc, 500 m grid, validation (July-September 2024)
+
+Post-event cell-hours: 2672 from 58 events on 49 dates. 20 seeds per variant. baseline = the masked baseline (M1-CW recipe), the adapter's frozen base; flag = the same model with the event mask as an input, trained on all cell-hours.
+
+## Post-event MAE (departures per cell-hour)
+
+```
+          MAE per seed (mean)     sd    min    max  MAE of seed-averaged forecast  bias (seed-averaged)
+baseline                3.852    NaN    NaN    NaN                          3.852                 1.051
+flag                    3.829    NaN    NaN    NaN                          3.829                 0.560
+llm                     3.427  0.082  3.307  3.672                          3.364                 0.473
+```
+
+## Change in post-event MAE: one trained adapter (candidate - reference)
+
+Mean over seeds. The 95% interval resamples event dates and seeds. share_of_seed_pairs_better is the share of (candidate seed, reference seed) pairs where the candidate has the lower MAE.
+
+```
+                                  delta_MAE  ci_low  ci_high  share_of_seed_pairs_better
+subset       reference candidate                                                        
+all          baseline  flag          -0.023  -0.089    0.043                        1.00
+                       llm           -0.425  -0.576   -0.286                        1.00
+             flag      llm           -0.402  -0.533   -0.279                        1.00
+without WNBA baseline  flag          -0.030  -0.099    0.030                        1.00
+                       llm           -0.244  -0.359   -0.131                        0.95
+             flag      llm           -0.214  -0.285   -0.142                        0.95
+```
+
+## Change in post-event MAE: seed-averaged forecasts (interval resamples event dates only)
+
+```
+                                  delta_MAE  ci_low  ci_high
+subset       reference candidate                            
+all          baseline  flag          -0.023  -0.089    0.043
+                       llm           -0.488  -0.636   -0.350
+             flag      llm           -0.464  -0.598   -0.341
+without WNBA baseline  flag          -0.030  -0.099    0.030
+                       llm           -0.295  -0.410   -0.191
+             flag      llm           -0.265  -0.331   -0.198
+```
+
+## MAE by hour from the expected end (seed-averaged forecasts)
+
+```
+forecast  baseline  flag   llm    n
+group                              
+-1            3.90  3.95  3.59  668
+0             5.61  5.37  4.36  668
+1             3.42  3.39  3.21  668
+2             2.47  2.60  2.30  668
+```
+
+## MAE by league (seed-averaged forecasts)
+
+```
+forecast  baseline  flag   llm     n
+group                               
+MLB           2.68  2.70  2.45  1804
+MLS           3.29  3.26  3.11    88
+NHL           8.24  7.31  6.65   104
+WNBA          6.38  6.38  5.33   676
+```
+
+## All active cell-hours (seed-averaged forecasts)
+
+```
+             MAE    RMSE
+forecast                
+baseline  2.3986  4.5102
+flag      2.3849  4.5354
+llm       2.3978  4.5077
+```
+
+## Epochs chosen on April-June 2024, and the holdout loss there (mean and sd over seeds)
+
+```
+        best_epoch           holdout_mse           holdout_mse_baseline     
+              mean       std        mean       std                 mean  std
+variant                                                                     
+llm          11.85  4.602917    0.000435  0.000004             0.000582  0.0
+```
+
+# Post-event adapter: nyc, 500 m grid, TEST (October-December 2024), scored once
+
+Post-event cell-hours: 3384 from 68 events on 54 dates. 20 seeds per variant. baseline = the masked baseline (M1-CW recipe), the adapter's frozen base; flag = the same model with the event mask as an input, trained on all cell-hours.
+
+## Post-event MAE (departures per cell-hour)
+
+```
+          MAE per seed (mean)     sd    min    max  MAE of seed-averaged forecast  bias (seed-averaged)
+baseline                5.473    NaN    NaN    NaN                          5.473                 1.998
+flag                    5.294    NaN    NaN    NaN                          5.294                 0.438
+llm                     4.905  0.057  4.825  5.029                          4.822                 0.726
+```
+
+## Change in post-event MAE: one trained adapter (candidate - reference)
+
+Mean over seeds. The 95% interval resamples event dates and seeds. share_of_seed_pairs_better is the share of (candidate seed, reference seed) pairs where the candidate has the lower MAE.
+
+```
+                                  delta_MAE  ci_low  ci_high  share_of_seed_pairs_better
+subset       reference candidate                                                        
+all          baseline  flag          -0.179  -0.271   -0.092                         1.0
+                       llm           -0.569  -0.693   -0.443                         1.0
+             flag      llm           -0.389  -0.493   -0.284                         1.0
+without WNBA baseline  flag          -0.181  -0.280   -0.087                         1.0
+                       llm           -0.537  -0.668   -0.419                         1.0
+             flag      llm           -0.356  -0.454   -0.255                         1.0
+```
+
+## Change in post-event MAE: seed-averaged forecasts (interval resamples event dates only)
+
+```
+                                  delta_MAE  ci_low  ci_high
+subset       reference candidate                            
+all          baseline  flag          -0.179  -0.271   -0.092
+                       llm           -0.651  -0.775   -0.524
+             flag      llm           -0.472  -0.573   -0.370
+without WNBA baseline  flag          -0.181  -0.280   -0.087
+                       llm           -0.618  -0.746   -0.499
+             flag      llm           -0.437  -0.531   -0.337
+```
+
+## MAE by hour from the expected end (seed-averaged forecasts)
+
+```
+forecast  baseline  flag   llm    n
+group                              
+-1            5.85  5.49  5.27  846
+0             7.49  6.76  5.67  846
+1             4.97  5.18  4.90  846
+2             3.58  3.75  3.44  846
+```
+
+## MAE by league (seed-averaged forecasts)
+
+```
+forecast                  baseline  flag   llm     n
+group                                               
+MLB                           2.44  2.44  2.17   308
+NBA                           4.71  4.55  4.07  1716
+NHL                           7.29  7.02  6.49   936
+WNBA                          8.17  8.01  7.00   208
+college football              1.40  1.38  1.37    88
+convention or trade show      8.07  7.74  7.85   128
+```
+
+## All active cell-hours (seed-averaged forecasts)
+
+```
+             MAE    RMSE
+forecast                
+baseline  2.0068  3.8854
+flag      1.9633  3.8861
+llm       2.0056  3.8793
+```
+
+## Epochs chosen on April-June 2024, and the holdout loss there (mean and sd over seeds)
+
+```
+        best_epoch           holdout_mse           holdout_mse_baseline     
+              mean       std        mean       std                 mean  std
+variant                                                                     
+llm          11.85  4.602917    0.000435  0.000004             0.000582  0.0
+```
+
+finished in 139s

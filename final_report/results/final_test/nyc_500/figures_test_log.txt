@@ -1,0 +1,13 @@
+nyc 500m
+                            n    MAE   RMSE   bias  MAE, all active cell-hours
+forecast                                                                      
+Baseline (M1-CW recipe)  3384  5.473  8.773  1.998                       2.007
+LLM adapter              3384  4.822  7.261  0.726                       2.006
+Baseline + event flag    3384  5.294  8.146  0.438                       1.963
+       Actual  Baseline (M1-CW recipe)  LLM adapter  Baseline + event flag  MAE Baseline (M1-CW recipe)  MAE LLM adapter  MAE Baseline + event flag
+phase                                                                                                                                              
+-1      24.96                    22.88        24.58                  24.97                         5.85             5.27                       5.49
+0       24.14                    18.56        22.39                  20.48                         7.49             5.67                       6.76
+1       17.65                    17.00        17.02                  18.38                         4.97             4.90                       5.18
+2       12.17                    12.49        12.03                  13.33                         3.58             3.44                       3.75
+example events: ['NBA-0022400327', 'NBA-0022400348']

@@ -1,0 +1,24 @@
+{
+  "MAE": 5.194022178649902,
+  "RMSE": 10.43442153930664,
+  "bias": -0.2502536177635193,
+  "best_epoch": 32,
+  "best_val_loss": 0.00017578717012403777,
+  "epochs_run": 37,
+  "epochs_since_best": 5,
+  "patience_met": true,
+  "reached_epoch_cap": false,
+  "stopping_reason": "validation_patience",
+  "train_and_epoch_validation_seconds": 289.57225595100317,
+  "peak_training_gpu_allocated_bytes": 1175847424,
+  "selection_inference_seconds": 0.6368390209972858,
+  "checkpoint_sha256": "9097229e725e7a4afdaa3631a1a990df86b534c457062b6d4a2dab446a93c9d2",
+  "prediction_reload_exact": true,
+  "gradient_check": {
+    "nonzero_included_output_gradients": 7884,
+    "excluded_output_entries": 20,
+    "nonzero_excluded_output_gradients": 0,
+    "head_weight_gradient_norm": 0.0041862051002681255,
+    "finite": true
+  }
+}

@@ -1,0 +1,101 @@
+fit,role,facet,value,unique_cell_hours,event_ids
+main,optimization,category,convention,764,24
+main,optimization,category,sports,11049,393
+main,optimization,venue,Barclays Center,2337,104
+main,optimization,venue,Javits Center,764,24
+main,optimization,venue,Madison Square Garden,4536,153
+main,optimization,venue,Yankee Stadium,4176,136
+main,optimization,phase,after,4523,417
+main,optimization,phase,before,3024,417
+main,optimization,phase,during,4244,417
+main,checkpoint_selection,category,sports,1673,60
+main,checkpoint_selection,venue,Barclays Center,273,13
+main,checkpoint_selection,venue,Madison Square Garden,56,2
+main,checkpoint_selection,venue,Yankee Stadium,1344,45
+main,checkpoint_selection,phase,after,657,60
+main,checkpoint_selection,phase,before,438,60
+main,checkpoint_selection,phase,during,578,60
+main,development_evaluation,category,sports,1673,60
+main,development_evaluation,venue,Barclays Center,273,13
+main,development_evaluation,venue,Madison Square Garden,56,2
+main,development_evaluation,venue,Yankee Stadium,1344,45
+main,development_evaluation,phase,after,657,60
+main,development_evaluation,phase,before,438,60
+main,development_evaluation,phase,during,578,60
+2023Q4,optimization,category,convention,328,10
+2023Q4,optimization,category,sports,4743,168
+2023Q4,optimization,venue,Barclays Center,939,42
+2023Q4,optimization,venue,Javits Center,328,10
+2023Q4,optimization,venue,Madison Square Garden,1480,50
+2023Q4,optimization,venue,Yankee Stadium,2324,76
+2023Q4,optimization,phase,after,1934,178
+2023Q4,optimization,phase,before,1292,178
+2023Q4,optimization,phase,during,1835,178
+2023Q4,checkpoint_selection,category,sports,635,23
+2023Q4,checkpoint_selection,venue,Barclays Center,147,7
+2023Q4,checkpoint_selection,venue,Madison Square Garden,56,2
+2023Q4,checkpoint_selection,venue,Yankee Stadium,432,14
+2023Q4,checkpoint_selection,phase,after,255,23
+2023Q4,checkpoint_selection,phase,before,170,23
+2023Q4,checkpoint_selection,phase,during,210,23
+2023Q4,forward_prediction,category,convention,108,4
+2023Q4,forward_prediction,category,sports,1475,54
+2023Q4,forward_prediction,venue,Barclays Center,483,21
+2023Q4,forward_prediction,venue,Javits Center,108,4
+2023Q4,forward_prediction,venue,Madison Square Garden,956,32
+2023Q4,forward_prediction,venue,Yankee Stadium,36,1
+2023Q4,forward_prediction,phase,after,609,58
+2023Q4,forward_prediction,phase,before,406,58
+2023Q4,forward_prediction,phase,during,572,58
+2024Q1,optimization,category,convention,436,14
+2024Q1,optimization,category,sports,6377,228
+2024Q1,optimization,venue,Barclays Center,1425,64
+2024Q1,optimization,venue,Javits Center,436,14
+2024Q1,optimization,venue,Madison Square Garden,2196,74
+2024Q1,optimization,venue,Yankee Stadium,2756,90
+2024Q1,optimization,phase,after,2605,242
+2024Q1,optimization,phase,before,1744,242
+2024Q1,optimization,phase,during,2454,242
+2024Q1,checkpoint_selection,category,sports,476,19
+2024Q1,checkpoint_selection,venue,Barclays Center,144,7
+2024Q1,checkpoint_selection,venue,Madison Square Garden,296,11
+2024Q1,checkpoint_selection,venue,Yankee Stadium,36,1
+2024Q1,checkpoint_selection,phase,after,193,19
+2024Q1,checkpoint_selection,phase,before,124,17
+2024Q1,checkpoint_selection,phase,during,163,17
+2024Q1,forward_prediction,category,convention,96,3
+2024Q1,forward_prediction,category,sports,1865,67
+2024Q1,forward_prediction,venue,Barclays Center,465,20
+2024Q1,forward_prediction,venue,Javits Center,96,3
+2024Q1,forward_prediction,venue,Madison Square Garden,1344,45
+2024Q1,forward_prediction,venue,Yankee Stadium,56,2
+2024Q1,forward_prediction,phase,after,761,70
+2024Q1,forward_prediction,phase,before,508,70
+2024Q1,forward_prediction,phase,during,691,70
+2024Q2,optimization,category,convention,436,14
+2024Q2,optimization,category,sports,8105,290
+2024Q2,optimization,venue,Barclays Center,1893,84
+2024Q2,optimization,venue,Javits Center,436,14
+2024Q2,optimization,venue,Madison Square Garden,3420,115
+2024Q2,optimization,venue,Yankee Stadium,2792,91
+2024Q2,optimization,phase,after,3289,304
+2024Q2,optimization,phase,before,2200,304
+2024Q2,optimization,phase,during,3046,304
+2024Q2,checkpoint_selection,category,convention,96,3
+2024Q2,checkpoint_selection,category,sports,613,24
+2024Q2,checkpoint_selection,venue,Barclays Center,141,7
+2024Q2,checkpoint_selection,venue,Javits Center,96,3
+2024Q2,checkpoint_selection,venue,Madison Square Garden,416,15
+2024Q2,checkpoint_selection,venue,Yankee Stadium,56,2
+2024Q2,checkpoint_selection,phase,after,270,27
+2024Q2,checkpoint_selection,phase,before,176,25
+2024Q2,checkpoint_selection,phase,during,262,25
+2024Q2,forward_prediction,category,convention,232,7
+2024Q2,forward_prediction,category,sports,2331,81
+2024Q2,forward_prediction,venue,Barclays Center,303,14
+2024Q2,forward_prediction,venue,Javits Center,232,7
+2024Q2,forward_prediction,venue,Madison Square Garden,700,24
+2024Q2,forward_prediction,venue,Yankee Stadium,1328,43
+2024Q2,forward_prediction,phase,after,964,88
+2024Q2,forward_prediction,phase,before,648,88
+2024Q2,forward_prediction,phase,during,936,88

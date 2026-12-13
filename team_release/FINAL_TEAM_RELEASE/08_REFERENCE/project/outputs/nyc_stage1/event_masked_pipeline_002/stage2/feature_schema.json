@@ -1,0 +1,204 @@
+{
+  "fields": [
+    {
+      "name": "target_hour",
+      "dtype": "timestamp[ns]",
+      "source": "Fold forward target timestamp, local NYC time",
+      "availability": "Forecast origin equals this hour boundary",
+      "role": "training metadata or response"
+    },
+    {
+      "name": "cell_id",
+      "dtype": "int16",
+      "source": "Row-major 1,000 m cell identifier",
+      "availability": "Fixed grid",
+      "role": "training metadata or response"
+    },
+    {
+      "name": "fold",
+      "dtype": "string",
+      "source": "Chronological fit and selection journal key",
+      "availability": "Known by forecast origin",
+      "role": "training metadata or response"
+    },
+    {
+      "name": "actual",
+      "dtype": "float",
+      "source": "Observed departures in the target cell-hour",
+      "availability": "Training response provenance; unavailable as predictor",
+      "role": "training metadata or response"
+    },
+    {
+      "name": "residual",
+      "dtype": "float",
+      "source": "Actual minus frozen forward forecast",
+      "availability": "Training response; unavailable as predictor",
+      "role": "training metadata or response"
+    },
+    {
+      "name": "sampled",
+      "dtype": "bool",
+      "source": "Included in archived weighted sample",
+      "availability": "Training only; schedule exposure and random draw",
+      "role": "training metadata or response"
+    },
+    {
+      "name": "sample_weight",
+      "dtype": "double",
+      "source": "Inverse sampling probability divided by sample mean weight; 0 if excluded",
+      "availability": "Training only",
+      "role": "training metadata or response"
+    },
+    {
+      "name": "local_hour",
+      "dtype": "float",
+      "source": "NYC clock hour (0\u201323)",
+      "availability": "Known at origin",
+      "role": "shared predictor"
+    },
+    {
+      "name": "day_of_week",
+      "dtype": "float",
+      "source": "Weekday (Monday=0)",
+      "availability": "Known at origin",
+      "role": "shared predictor"
+    },
+    {
+      "name": "weekend",
+      "dtype": "float",
+      "source": "Saturday or Sunday",
+      "availability": "Known at origin",
+      "role": "shared predictor"
+    },
+    {
+      "name": "month_sin",
+      "dtype": "float",
+      "source": "Sine of 2\u03c0 \u00d7 (month\u22121)/12",
+      "availability": "Known at origin",
+      "role": "shared predictor"
+    },
+    {
+      "name": "month_cos",
+      "dtype": "float",
+      "source": "Cosine of 2\u03c0 \u00d7 (month\u22121)/12",
+      "availability": "Known at origin",
+      "role": "shared predictor"
+    },
+    {
+      "name": "stage1_forecast",
+      "dtype": "float",
+      "source": "Frozen CNN\u2013LSTM forward forecast in departures",
+      "availability": "Inputs end by t\u22121; fold selection precedes target",
+      "role": "shared predictor"
+    },
+    {
+      "name": "near_event",
+      "dtype": "float",
+      "source": "Any mapped eligible point event",
+      "availability": "Heuristic schedule cutoff known_by \u2264 origin",
+      "role": "event predictor"
+    },
+    {
+      "name": "event_count",
+      "dtype": "float",
+      "source": "Number of contributing event IDs",
+      "availability": "Heuristic schedule cutoff",
+      "role": "event predictor"
+    },
+    {
+      "name": "nearest_distance_km",
+      "dtype": "float",
+      "source": "Spherical distance from cell center to nearest eligible anchor",
+      "availability": "Schedule coordinates",
+      "role": "event predictor"
+    },
+    {
+      "name": "hours_since_start",
+      "dtype": "float",
+      "source": "Target-hour start minus nearest event's scheduled start",
+      "availability": "Schedule time",
+      "role": "event predictor"
+    },
+    {
+      "name": "hours_since_expected_end",
+      "dtype": "float",
+      "source": "Target-hour start minus nearest event's expected end",
+      "availability": "Published duration or category approximation",
+      "role": "event predictor"
+    },
+    {
+      "name": "expected_end_uncertain",
+      "dtype": "float",
+      "source": "Any expected end in the union uses a nonpublished basis",
+      "availability": "Heuristic schedule metadata",
+      "role": "event predictor"
+    },
+    {
+      "name": "window_before",
+      "dtype": "float",
+      "source": "Target-hour midpoint falls in any eligible before phase",
+      "availability": "Scheduled start and expected end",
+      "role": "event predictor"
+    },
+    {
+      "name": "window_during",
+      "dtype": "float",
+      "source": "Target-hour midpoint falls in any eligible during phase",
+      "availability": "Scheduled start and expected end",
+      "role": "event predictor"
+    },
+    {
+      "name": "window_after",
+      "dtype": "float",
+      "source": "Target-hour midpoint falls in any eligible after phase",
+      "availability": "Scheduled start and expected end",
+      "role": "event predictor"
+    },
+    {
+      "name": "category_sports",
+      "dtype": "float",
+      "source": "Any contributing event tagged sports",
+      "availability": "Catalog category",
+      "role": "event predictor"
+    },
+    {
+      "name": "category_convention",
+      "dtype": "float",
+      "source": "Any contributing event tagged convention",
+      "availability": "Catalog category",
+      "role": "event predictor"
+    },
+    {
+      "name": "category_festival",
+      "dtype": "float",
+      "source": "Any contributing event tagged festival",
+      "availability": "Catalog category",
+      "role": "event predictor"
+    },
+    {
+      "name": "category_other",
+      "dtype": "float",
+      "source": "Any contributing event tagged other",
+      "availability": "Catalog category",
+      "role": "event predictor"
+    },
+    {
+      "name": "category_parade",
+      "dtype": "float",
+      "source": "Any contributing event tagged parade",
+      "availability": "Catalog category",
+      "role": "event predictor"
+    },
+    {
+      "name": "strict_schedule_verified",
+      "dtype": "float",
+      "source": "Strict availability eligibility, all zero in archive",
+      "availability": "Dated field-level schedule verification required",
+      "role": "event predictor"
+    }
+  ],
+  "grid": "29 x 16, row-major",
+  "event_policy": "1 km spherical distance or containing cell, midpoint in [start\u22122h, expected end+3h), known_by <= target hour, union",
+  "nonexposed_event_columns": "zero filled",
+  "sample": "all exposed plus 120,000 unexposed per fold, frozen seeded rows"
+}

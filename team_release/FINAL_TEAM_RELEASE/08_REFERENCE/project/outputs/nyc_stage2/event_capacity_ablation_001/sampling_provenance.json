@@ -1,0 +1,53 @@
+{
+  "folds": {
+    "2023Q4": {
+      "seed": 11517,
+      "source_rows": 507848,
+      "source_exposed": 1578,
+      "sample_rows": 121578,
+      "sample_exposed": 1578,
+      "sample_unexposed": 120000,
+      "unexposed_inverse_probability_weight": 4.218916666666667,
+      "represented_rows": 507848.0,
+      "first": "2023-10-01 00:00:00",
+      "last": "2023-12-31 23:00:00",
+      "ordered_hour_cell_key_sha256": "bb8f729df05be3d9c228288d93a8609658472cc27edb6b6d4289e5bfbb8648a4",
+      "ordered_target_sha256": "2b56f45e5cb9ec4485cfa120e898d0e127e53e54183a16a5b25aecdbbe479ce8"
+    },
+    "2024Q1": {
+      "seed": 11518,
+      "source_rows": 530425,
+      "source_exposed": 1956,
+      "sample_rows": 121956,
+      "sample_exposed": 1956,
+      "sample_unexposed": 120000,
+      "unexposed_inverse_probability_weight": 4.403908333333334,
+      "represented_rows": 530425.0,
+      "first": "2024-01-01 00:00:00",
+      "last": "2024-03-31 23:00:00",
+      "ordered_hour_cell_key_sha256": "4604ef18aa02a18dadeaab3a565580ca69becca9789093b10c8071af30ec0af1",
+      "ordered_target_sha256": "603d52face534c9746e51e59c55c18e79f88b810e6c9531d79f900a3fe0338a0"
+    },
+    "2024Q2": {
+      "seed": 11519,
+      "source_rows": 535080,
+      "source_exposed": 2536,
+      "sample_rows": 122536,
+      "sample_exposed": 2536,
+      "sample_unexposed": 120000,
+      "unexposed_inverse_probability_weight": 4.437866666666666,
+      "represented_rows": 535079.9999999998,
+      "first": "2024-04-01 00:00:00",
+      "last": "2024-06-30 23:00:00",
+      "ordered_hour_cell_key_sha256": "33c7603accb9769ca072de22c20d6d40f2cff3176aa0e5362f16878da9691fb8",
+      "ordered_target_sha256": "e492c5fdf0cdfc36b97d53c7b7bfa209e8445ae4286ed1f9501569059a14bd94"
+    }
+  },
+  "sample_rows": 366070,
+  "selection_or_test_rows": 0,
+  "sample_keys_path": "outputs/nyc_stage2/nonlinear_event_correction_001/1000m/sampling_keys.npz",
+  "sample_keys_sha256": "27e829b10c52682fa8a2c48a8a194245350d1d467ad382e3ae5fbf9d78ccf8ba",
+  "normalised_weight_sha256": "fa95be57737d23f5b5f5daa82d649fe07fc9409623a9104d30639207bb5f9c28",
+  "normalisation": "Original inverse probability weights divided by the pooled sample mean",
+  "reused_model_provenance": "Rows and weights reproduced from all three original final-refit folds"
+}

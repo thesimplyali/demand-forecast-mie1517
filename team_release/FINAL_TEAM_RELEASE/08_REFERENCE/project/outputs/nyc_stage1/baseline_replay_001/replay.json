@@ -1,0 +1,112 @@
+{
+  "run_id": "baseline_replay_001",
+  "utc": "2026-12-01T23:40:33.199695+00:00",
+  "git_commit": "f4ba1a5292cd94cfac17bc49d4ac94a80cb556b5",
+  "git_status": [],
+  "inputs": {
+    "demand": {
+      "path": "data/processed/citibike/hourly_demand_2023_2024.parquet",
+      "sha256": "9d6691f7890a0a16c76d72a5a8ac9892b3d4b0634701f4bf8a9554384ce53e4e"
+    },
+    "grid": {
+      "path": "data/processed/citibike/grid_500m.json",
+      "sha256": "d78f8e13b768d0e95d3fba6c03f84b9b1360e0b2e51f7644867991f5bfa35c84"
+    },
+    "config": {
+      "path": "results/baseline/config.json",
+      "sha256": "585dd0bc18f5374f716985e923e2fbb66c66a1a6c01b0b7cc7506ee1b5d1fd1a"
+    },
+    "checkpoint": {
+      "path": "results/baseline/cnn_lstm.pt",
+      "sha256": "7b890ada2ffb29d75b307dee8d142e84cbefebfeedfe6d76ddf1b0f753eaf857"
+    },
+    "saved_predictions": {
+      "path": "results/baseline/val_predictions.npz",
+      "sha256": "e5ee384d749d158fabbf834e0404423b74b9f8a4f35fb0f932ac0f4c04dd3e88"
+    },
+    "history": {
+      "path": "results/baseline/history.csv",
+      "sha256": "704833bfb5ee26b5f4588a7b119d191e968205f07e5528d4cb61be380eec9d24"
+    }
+  },
+  "config": {
+    "scale": 310.0,
+    "seq_len": 6,
+    "parameters": 44545,
+    "epochs_run": 25,
+    "best_epoch": 24,
+    "batch_size": 32,
+    "lr": 0.001,
+    "device": "cuda"
+  },
+  "grid_shape": [
+    58,
+    32
+  ],
+  "training_targets": 12897,
+  "validation_targets": 2208,
+  "validation_first_hour": "2024-07-01 00:00:00",
+  "validation_last_hour": "2024-09-30 23:00:00",
+  "active_cells": 796,
+  "units": "departures per active cell-hour",
+  "scores": {
+    "Zero": {
+      "MAE": 8.111661911010742,
+      "RMSE": 18.283550262451172
+    },
+    "Last hour": {
+      "MAE": 3.5149786472320557,
+      "RMSE": 7.4548797607421875
+    },
+    "Same hour last week": {
+      "MAE": 3.24687123298645,
+      "RMSE": 6.970805644989014
+    },
+    "Historical average": {
+      "MAE": 3.6609885692596436,
+      "RMSE": 8.325979232788086
+    },
+    "CNN-LSTM saved": {
+      "MAE": 2.5812602043151855,
+      "RMSE": 4.954601764678955
+    },
+    "CNN-LSTM GPU replay": {
+      "MAE": 2.5812602043151855,
+      "RMSE": 4.954601764678955
+    }
+  },
+  "matches_report_at_three_decimals": true,
+  "metric_delta_gpu_minus_saved": {
+    "MAE": 0.0,
+    "RMSE": 0.0
+  },
+  "prediction_drift_active_cells": {
+    "mean_signed": 2.0284295076944403e-12,
+    "mean_abs": 1.1701208890713133e-08,
+    "p99_abs": 0.0,
+    "max_abs": 4.57763671875e-05,
+    "exact_fraction": 0.9910546846551599
+  },
+  "environment": {
+    "python_executable": "/home/farshad/.venvs/mie1517-nyc/bin/python",
+    "python": "3.12.3",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "pyarrow": "26.0.1",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "driver": "596.71",
+    "device": "cuda:0",
+    "gpu": "NVIDIA RTX A5000",
+    "total_vram_bytes": 25756696576
+  },
+  "inference": {
+    "batch_size": 64,
+    "workers": 2,
+    "seconds_including_loader_and_transfer": 2.4250735300001907,
+    "peak_allocated_gpu_bytes": 4674904064,
+    "elapsed_seconds_before_export": 6.903518508000161
+  }
+}

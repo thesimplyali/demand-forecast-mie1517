@@ -1,0 +1,97 @@
+{
+  "mapping": {
+    "all_study_events": {
+      "1000m": {
+        "mapped_or_anchored": 569,
+        "inside_footprint": 569,
+        "outside_footprint": 0,
+        "anchor_training_active": 568,
+        "with_nearby_active_cells": 569,
+        "inside_and_with_nearby_active_cells": 569
+      },
+      "500m": {
+        "mapped_or_anchored": 569,
+        "inside_footprint": 569,
+        "outside_footprint": 0,
+        "anchor_training_active": 567,
+        "with_nearby_active_cells": 569,
+        "inside_and_with_nearby_active_cells": 569
+      }
+    },
+    "validation_starts": {
+      "1000m": {
+        "mapped_or_anchored": 67,
+        "inside_footprint": 67,
+        "outside_footprint": 0,
+        "anchor_training_active": 66,
+        "with_nearby_active_cells": 67,
+        "inside_and_with_nearby_active_cells": 67
+      },
+      "500m": {
+        "mapped_or_anchored": 67,
+        "inside_footprint": 67,
+        "outside_footprint": 0,
+        "anchor_training_active": 66,
+        "with_nearby_active_cells": 67,
+        "inside_and_with_nearby_active_cells": 67
+      }
+    }
+  },
+  "analysis": {
+    "starts_in_validation": 67,
+    "primary_status": {
+      "matched": 56,
+      "approximate_anchor_excluded": 7,
+      "no_uncontaminated_control": 4
+    },
+    "primary_case_overlap_all_eligible": 5,
+    "primary_case_overlap_matched": 5,
+    "primary_controls": {
+      "outside_validation": 39,
+      "accepted": 123,
+      "nearby_listed_event": 78
+    },
+    "primary_used_events_by_venue": {
+      "Yankee Stadium": 43,
+      "Barclays Center": 11,
+      "Madison Square Garden": 2
+    },
+    "primary_used_events_by_category": {
+      "sports": 56
+    },
+    "primary_used_control_windows": 123,
+    "primary_used_event_hours_with_late_known_by": 0,
+    "primary_observations": {
+      "1000m_direct": {
+        "control": {
+          "event_linked_cell_hours": 3567,
+          "distinct_target_cell_hours": 2154
+        },
+        "event": {
+          "event_linked_cell_hours": 1631,
+          "distinct_target_cell_hours": 1567
+        }
+      },
+      "500m_native": {
+        "control": {
+          "event_linked_cell_hours": 10763,
+          "distinct_target_cell_hours": 6749
+        },
+        "event": {
+          "event_linked_cell_hours": 4879,
+          "distinct_target_cell_hours": 4703
+        }
+      },
+      "500m_summed": {
+        "control": {
+          "event_linked_cell_hours": 3567,
+          "distinct_target_cell_hours": 2154
+        },
+        "event": {
+          "event_linked_cell_hours": 1631,
+          "distinct_target_cell_hours": 1567
+        }
+      }
+    }
+  }
+}
