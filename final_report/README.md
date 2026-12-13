@@ -34,7 +34,8 @@ looks there first.
 
 ## What was trained where
 
-- Stage 1 baselines: Colab GPU (`../colab_train_baseline.ipynb`, model code in `../event_adapter/m1cw/`).
+- Stage 1 baselines: Colab GPU, trained by the team from the specification in `../baseline_handoff/` (grids,
+  stations, event mask); model code in `../event_adapter/m1cw/`.
 - LLM features: one RTX A5000, 3 h 47 min (`part_c_llm_features/scripts/run_extraction.py`).
 - Stage 2 adapters and the one-time test: Colab GPU (`../event_adapter/colab_final_test.ipynb`).
 
