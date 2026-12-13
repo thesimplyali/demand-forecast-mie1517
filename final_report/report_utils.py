@@ -54,12 +54,12 @@ plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "
 
 
 def find_data():
-    """The data folder: final_report/data (from the shared link) or, in the repository, event_adapter/data_test."""
-    for p in (ROOT / "data", CODE / "data_test"):
-        if (p / "MANIFEST.csv").exists():
-            return p
-    raise FileNotFoundError("Data not found. Download data.zip from the shared link in the README and unzip it so "
-                            "that final_report/data/MANIFEST.csv exists.")
+    """The processed inputs of all 9 setups: event_adapter/data_test in the repository (and the submission zip)."""
+    p = CODE / "data_test"
+    if (p / "MANIFEST.csv").exists():
+        return p
+    raise FileNotFoundError(f"Data not found: {p / 'MANIFEST.csv'} is missing. Run the notebook from a full clone of "
+                            "the repository (or the unzipped submission), with event_adapter/ next to final_report/.")
 
 
 DATA = find_data()

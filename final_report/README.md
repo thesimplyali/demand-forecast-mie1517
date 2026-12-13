@@ -29,8 +29,7 @@ The notebook needs the folders next to it in the repository (or in the submissio
 | `part_c_llm_features/` | the companion notebook on the LLM features (Part C), with its code and saved answers |
 | `tools/plain_checkpoints.py` | rewrote the adapter files' metadata as plain Python so they load with `weights_only=True` on any torch version (weights unchanged) |
 
-If the data is downloaded separately instead, unzip it so that `final_report/data/MANIFEST.csv` exists; the notebook
-looks there first.
+The raw trip and weather files are not in the repository; they are public, and section 2.1 of the report links them.
 
 ## What was trained where
 
